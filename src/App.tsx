@@ -67,6 +67,7 @@ const coordinateOverrideStorageKey = 'peloponnesian-war-route-finder.map-coordin
 const routeMinZoom = 1
 const routeMaxZoom = 3
 const routeZoomStep = 0.25
+const canUsePinMode = import.meta.env.DEV || import.meta.env.VITE_ENABLE_PIN_MODE === 'true'
 type RouteMapPoint = { location: Location; coordinate: MapCoordinate }
 type RouteSvgPoint = RouteMapPoint & { x: number; y: number }
 type RouteLabelPlacement = {
@@ -107,7 +108,8 @@ const routeLabelCandidates: MapPan[] = [
 
 function App() {
   const [routeMapStageElement, setRouteMapStageElement] = useState<HTMLDivElement | null>(null)
-  const [isPinMode, setIsPinMode] = useState(false)
+  const [requestedPinMode, setRequestedPinMode] = useState(false)
+  const isPinMode = canUsePinMode && requestedPinMode
   const [originId, setOriginId] = useState('')
   const [destinationId, setDestinationId] = useState('')
   const [pendingExcludeId, setPendingExcludeId] = useState('Corcyra')
@@ -575,16 +577,18 @@ function App() {
                 </details>
               </div>
 
-              <div className="control-section optional-section">
-                <h2>Optional</h2>
-                <button
-                  className="secondary-action full-action optional-mode-action"
-                  type="button"
-                  onClick={() => setIsPinMode(false)}
-                >
-                  Route Mode
-                </button>
-              </div>
+              {canUsePinMode && (
+                <div className="control-section optional-section">
+                  <h2>Optional</h2>
+                  <button
+                    className="secondary-action full-action optional-mode-action"
+                    type="button"
+                    onClick={() => setRequestedPinMode(false)}
+                  >
+                    Route Mode
+                  </button>
+                </div>
+              )}
             </>
           ) : (
             <>
@@ -739,13 +743,15 @@ function App() {
                     </div>
                   )}
                 </div>
-                <button
-                  className="secondary-action full-action optional-mode-action"
-                  type="button"
-                  onClick={() => setIsPinMode(true)}
-                >
-                  Pin Mode
-                </button>
+                {canUsePinMode && (
+                  <button
+                    className="secondary-action full-action optional-mode-action"
+                    type="button"
+                    onClick={() => setRequestedPinMode(true)}
+                  >
+                    Pin Mode
+                  </button>
+                )}
               </div>
             </>
           )}

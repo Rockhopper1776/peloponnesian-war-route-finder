@@ -12,7 +12,7 @@ This first slice separates the project into:
 
 The current map data contains 193 locations with 704 directed links. The board map image is rendered behind the selected route, with first-pass location pins derived from the rulebook grid.
 
-Use `Pin mode` in the app to refine exact board-space pins. Pin refinements are saved in the browser while editing, and the export panel produces a replacement for `src/data/mapCoordinates.ts`.
+Use `Pin mode` in local development to refine exact board-space pins. Pin refinements are saved in the browser while editing, and the export panel produces a replacement for `src/data/mapCoordinates.ts`. Pin mode is hidden in normal production builds; set `VITE_ENABLE_PIN_MODE=true` only for an internal build that needs coordinate maintenance.
 
 The importer lives at `scripts/import-route-graph-data.mjs` and accepts a compatible static route-finder entry URL when regeneration is needed.
 

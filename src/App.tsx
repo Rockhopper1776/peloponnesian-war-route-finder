@@ -837,7 +837,7 @@ function App() {
                         aria-label={getRouteLocationAriaLabel(location, index, routeSvgPoints.length)}
                         cx={x}
                         cy={y}
-                        r={index === 0 ? 44 : 34}
+                        r={index === 0 || index === routeSvgPoints.length - 1 ? 44 : 34}
                         role="img"
                         tabIndex={0}
                         onBlur={() => setRouteTooltip(null)}

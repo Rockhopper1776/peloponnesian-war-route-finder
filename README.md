@@ -22,6 +22,7 @@ The importer lives at `scripts/import-route-graph-data.mjs` and accepts a compat
 npm run dev
 npm run lint
 npm run build
+npm run build:pages
 npm run preview
 npm run preview:host
 node scripts/import-route-graph-data.mjs <entry-url>
@@ -51,3 +52,34 @@ For phone or tablet testing on the same network, use:
 ```bash
 npm.cmd run preview:host
 ```
+
+## GitHub Pages hosting
+
+The first hosting target is GitHub Pages. The workflow in `.github/workflows/deploy-pages.yml`
+will lint, build, and publish the app whenever commits are pushed to `main`.
+
+For GitHub Pages, the app is built with this command:
+
+```bash
+npm.cmd run build:pages
+```
+
+That command uses the repository path `/peloponnesian-war-route-finder/`, which matches the
+expected public URL:
+
+```text
+https://Rockhopper1776.github.io/peloponnesian-war-route-finder/
+```
+
+One-time setup:
+
+```bash
+git remote add origin https://github.com/Rockhopper1776/peloponnesian-war-route-finder.git
+git push -u origin main
+```
+
+Then, in the GitHub repository, open `Settings` -> `Pages`, set `Source` to `GitHub Actions`,
+and save. Future pushes to `main` will publish automatically.
+
+If the GitHub repository name changes, update the path in the `build:pages` script before
+publishing.

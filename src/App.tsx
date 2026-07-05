@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import type { CSSProperties, KeyboardEvent, PointerEvent, WheelEvent } from 'react'
 import { defaultOptions, links, locations } from './data/peloponnesianWarMap'
 import { mapCoordinates } from './data/mapCoordinates'
 import type { MapCoordinate } from './data/mapCoordinates'
@@ -64,9 +64,42 @@ const locationById = new Map(locations.map((location) => [location.id, location]
 const mapWidth = 4080
 const mapHeight = 2640
 const coordinateOverrideStorageKey = 'peloponnesian-war-route-finder.map-coordinate-overrides'
+const routeMinZoom = 1
+const routeMaxZoom = 3
+const routeZoomStep = 0.25
 type RouteMapPoint = { location: Location; coordinate: MapCoordinate }
+type RouteSvgPoint = RouteMapPoint & { x: number; y: number }
+type RouteLabelPlacement = {
+  point: RouteSvgPoint
+  labelX: number
+  labelY: number
+  connectorStartX: number
+  connectorStartY: number
+  connectorEndX: number
+  connectorEndY: number
+}
+type MapPan = { x: number; y: number }
+type RoutePanDrag = {
+  pointerId: number
+  startClientX: number
+  startClientY: number
+  startPan: MapPan
+}
+const routeLabelRadius = 48
+const routeLabelGap = 132
+const routeLabelCandidates: MapPan[] = [
+  { x: routeLabelGap, y: -routeLabelGap },
+  { x: -routeLabelGap, y: -routeLabelGap },
+  { x: routeLabelGap, y: routeLabelGap },
+  { x: -routeLabelGap, y: routeLabelGap },
+  { x: 0, y: -routeLabelGap * 1.15 },
+  { x: routeLabelGap * 1.15, y: 0 },
+  { x: -routeLabelGap * 1.15, y: 0 },
+  { x: 0, y: routeLabelGap * 1.15 },
+]
 
 function App() {
+  const routeMapStageRef = useRef<HTMLDivElement>(null)
   const [isPinMode, setIsPinMode] = useState(false)
   const [originId, setOriginId] = useState('')
   const [destinationId, setDestinationId] = useState('')
@@ -75,6 +108,9 @@ function App() {
   const [routeSelection, setRouteSelection] = useState({ key: '', index: 0 })
   const [pinLocationId, setPinLocationId] = useState('ATHENS')
   const [pinZoom, setPinZoom] = useState(1.75)
+  const [routeZoom, setRouteZoom] = useState(routeMinZoom)
+  const [routePan, setRoutePan] = useState<MapPan>({ x: 0, y: 0 })
+  const [routePanDrag, setRoutePanDrag] = useState<RoutePanDrag | null>(null)
   const [pinStatus, setPinStatus] = useState('')
   const [coordinateOverrides, setCoordinateOverrides] = useState(loadCoordinateOverrides)
   const activeMapCoordinates = useMemo(
@@ -131,9 +167,15 @@ function App() {
       coordinate: activeMapCoordinates[location.id],
     }))
     .filter((point): point is RouteMapPoint => Boolean(point.coordinate))
-  const routePolyline = routePoints
-    .map((point) => `${toMapX(point.coordinate.x)},${toMapY(point.coordinate.y)}`)
+  const routeSvgPoints = routePoints.map((point) => ({
+    ...point,
+    x: toMapX(point.coordinate.x),
+    y: toMapY(point.coordinate.y),
+  }))
+  const routePolyline = routeSvgPoints
+    .map((point) => `${point.x},${point.y}`)
     .join(' ')
+  const routeLabelPlacements = placeRouteLabels(routeSvgPoints)
 
   const availableExcludeLocations = locations.filter(
     (location) =>
@@ -170,9 +212,97 @@ function App() {
   const mapStageStyle = isPinMode
     ? ({ '--pin-zoom': pinZoom } as CSSProperties)
     : undefined
+  const routeMapCanvasStyle = !isPinMode
+    ? ({
+        '--route-pan-x': `${routePan.x}px`,
+        '--route-pan-y': `${routePan.y}px`,
+        '--route-zoom': routeZoom,
+      } as CSSProperties)
+    : undefined
+  const routeMapIsZoomed = !isPinMode && routeZoom > routeMinZoom
+  const routeViewIsReset =
+    routeZoom === routeMinZoom && routePan.x === 0 && routePan.y === 0
+  const mapStageClassName = [
+    'map-stage',
+    isPinMode ? 'pin-map-stage' : 'route-map-stage',
+    routeMapIsZoomed ? 'route-map-zoomed' : '',
+    routePanDrag ? 'route-map-panning' : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
 
   const updateOptions = (nextOptions: Partial<MovementOptions>) => {
     setOptions((current) => ({ ...current, ...nextOptions }))
+  }
+
+  const updateRouteZoom = (
+    nextZoom: number,
+    stageElement: HTMLDivElement | null = routeMapStageRef.current,
+  ) => {
+    const clampedZoom = clampRouteZoom(nextZoom)
+    setRouteZoom(clampedZoom)
+    setRoutePan((current) => clampRoutePan(current, clampedZoom, stageElement))
+  }
+
+  const adjustRouteZoom = (change: number) => {
+    updateRouteZoom(routeZoom + change)
+  }
+
+  const resetRouteView = () => {
+    setRouteZoom(routeMinZoom)
+    setRoutePan({ x: 0, y: 0 })
+    setRoutePanDrag(null)
+  }
+
+  const startRoutePan = (event: PointerEvent<HTMLDivElement>) => {
+    if (isPinMode || routeZoom <= routeMinZoom || event.button !== 0) {
+      return
+    }
+
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setRoutePanDrag({
+      pointerId: event.pointerId,
+      startClientX: event.clientX,
+      startClientY: event.clientY,
+      startPan: routePan,
+    })
+  }
+
+  const moveRoutePan = (event: PointerEvent<HTMLDivElement>) => {
+    if (!routePanDrag || routePanDrag.pointerId !== event.pointerId) {
+      return
+    }
+
+    event.preventDefault()
+    const nextPan = {
+      x: routePanDrag.startPan.x + event.clientX - routePanDrag.startClientX,
+      y: routePanDrag.startPan.y + event.clientY - routePanDrag.startClientY,
+    }
+    setRoutePan(clampRoutePan(nextPan, routeZoom, event.currentTarget))
+  }
+
+  const finishRoutePan = (event: PointerEvent<HTMLDivElement>) => {
+    if (!routePanDrag || routePanDrag.pointerId !== event.pointerId) {
+      return
+    }
+
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+    setRoutePanDrag(null)
+  }
+
+  const handleRouteMapWheel = (event: WheelEvent<HTMLDivElement>) => {
+    if (isPinMode) {
+      return
+    }
+
+    event.preventDefault()
+    updateRouteZoom(
+      routeZoom + (event.deltaY < 0 ? routeZoomStep : -routeZoomStep),
+      event.currentTarget,
+    )
   }
 
   const updateSelectedPin = (event: PointerEvent<HTMLDivElement>) => {
@@ -273,6 +403,7 @@ function App() {
     setOriginId('')
     setDestinationId('')
     setPendingExcludeId('Corcyra')
+    resetRouteView()
   }
 
   const selectRandomRoute = () => {
@@ -573,21 +704,76 @@ function App() {
                     : 'Select route'}
               </h2>
             </div>
-            <span>
-              {isPinMode
-                ? `${refinedPinCount} refined`
-                : routeCountLabel}
-            </span>
+            <div className="map-meta-actions">
+              {!isPinMode && (
+                <div className="map-view-controls" aria-label="Map view controls">
+                  <button
+                    aria-label="Zoom out"
+                    className="map-icon-action"
+                    disabled={routeZoom <= routeMinZoom}
+                    title="Zoom out"
+                    type="button"
+                    onClick={() => adjustRouteZoom(-routeZoomStep)}
+                  >
+                    -
+                  </button>
+                  <label className="map-zoom-control">
+                    Zoom
+                    <input
+                      aria-label="Map zoom"
+                      max={routeMaxZoom}
+                      min={routeMinZoom}
+                      step={routeZoomStep}
+                      type="range"
+                      value={routeZoom}
+                      onChange={(event) => updateRouteZoom(Number(event.target.value))}
+                    />
+                  </label>
+                  <strong className="map-zoom-readout">{routeZoom.toFixed(2)}x</strong>
+                  <button
+                    aria-label="Zoom in"
+                    className="map-icon-action"
+                    disabled={routeZoom >= routeMaxZoom}
+                    title="Zoom in"
+                    type="button"
+                    onClick={() => adjustRouteZoom(routeZoomStep)}
+                  >
+                    +
+                  </button>
+                  <button
+                    className="secondary-action map-reset-action"
+                    disabled={routeViewIsReset}
+                    type="button"
+                    onClick={resetRouteView}
+                  >
+                    Reset view
+                  </button>
+                </div>
+              )}
+              <span>
+                {isPinMode
+                  ? `${refinedPinCount} refined`
+                  : routeCountLabel}
+              </span>
+            </div>
           </div>
 
           <div
-            className={`map-stage${isPinMode ? ' pin-map-stage' : ''}`}
+            className={mapStageClassName}
             key={isPinMode ? 'pin-map' : 'route-map'}
+            ref={routeMapStageRef}
             style={mapStageStyle}
+            onPointerCancel={finishRoutePan}
+            onPointerDown={startRoutePan}
+            onPointerLeave={finishRoutePan}
+            onPointerMove={moveRoutePan}
+            onPointerUp={finishRoutePan}
+            onWheel={handleRouteMapWheel}
           >
             <div
-              className="map-canvas"
+              className={`map-canvas${!isPinMode ? ' route-map-canvas' : ''}`}
               role={isPinMode ? 'button' : undefined}
+              style={routeMapCanvasStyle}
               tabIndex={isPinMode ? 0 : undefined}
               onPointerDown={updateSelectedPin}
             >
@@ -601,14 +787,31 @@ function App() {
                   <polyline className="route-overlay-line" points={routePolyline} />
                 )}
                 {!isPinMode &&
-                  routePoints.map(({ location, coordinate }, index) => (
+                  routeSvgPoints.map(({ location, x, y }, index) => (
                     <g className="route-overlay-point" key={`${location.id}-${index}`}>
                       <circle
-                        cx={toMapX(coordinate.x)}
-                        cy={toMapY(coordinate.y)}
+                        cx={x}
+                        cy={y}
                         r={index === 0 ? 44 : 34}
                       />
-                      <text x={toMapX(coordinate.x) + 48} y={toMapY(coordinate.y) - 40}>
+                    </g>
+                  ))}
+                {!isPinMode &&
+                  routeLabelPlacements.map((label, index) => (
+                    <g className="route-overlay-label" key={`${label.point.location.id}-${index}`}>
+                      <line
+                        x1={label.connectorStartX}
+                        y1={label.connectorStartY}
+                        x2={label.connectorEndX}
+                        y2={label.connectorEndY}
+                      />
+                      <circle cx={label.labelX} cy={label.labelY} r={routeLabelRadius} />
+                      <text
+                        dominantBaseline="central"
+                        textAnchor="middle"
+                        x={label.labelX}
+                        y={label.labelY}
+                      >
                         {index + 1}
                       </text>
                     </g>
@@ -1051,6 +1254,178 @@ function toMapY(percent: number): number {
 
 function roundMapPercent(value: number): number {
   return Math.min(100, Math.max(0, Number(value.toFixed(3))))
+}
+
+function placeRouteLabels(points: RouteSvgPoint[]): RouteLabelPlacement[] {
+  const placements: RouteLabelPlacement[] = []
+  const segments = points.slice(0, -1).map((point, index) => ({
+    start: point,
+    end: points[index + 1],
+  }))
+
+  for (const point of points) {
+    let bestCandidate: { x: number; y: number; score: number } | undefined
+
+    for (const candidate of routeLabelCandidates) {
+      const x = clampNumber(
+        point.x + candidate.x,
+        routeLabelRadius + 16,
+        mapWidth - routeLabelRadius - 16,
+      )
+      const y = clampNumber(
+        point.y + candidate.y,
+        routeLabelRadius + 16,
+        mapHeight - routeLabelRadius - 16,
+      )
+      const labelCenter = { x, y }
+      const offset = normalizeVector({ x: x - point.x, y: y - point.y })
+      let score = 0
+
+      const routeDirection = getRouteDirection(points, point)
+      if (routeDirection && offset) {
+        score += Math.abs(dotVectors(routeDirection, offset)) * 120
+      }
+
+      for (const segment of segments) {
+        const distance = distanceToSegment(labelCenter, segment.start, segment.end)
+        if (distance < 110) {
+          score += (110 - distance) * 30
+        }
+      }
+
+      for (const routePoint of points) {
+        const distance = distanceBetween(labelCenter, routePoint)
+        if (distance < 116) {
+          score += (116 - distance) * 45
+        }
+      }
+
+      for (const placement of placements) {
+        const distance = distanceBetween(labelCenter, {
+          x: placement.labelX,
+          y: placement.labelY,
+        })
+        if (distance < routeLabelRadius * 2 + 18) {
+          score += (routeLabelRadius * 2 + 18 - distance) * 55
+        }
+      }
+
+      if (!bestCandidate || score < bestCandidate.score) {
+        bestCandidate = { x, y, score }
+      }
+    }
+
+    const labelX = bestCandidate?.x ?? point.x + routeLabelGap
+    const labelY = bestCandidate?.y ?? point.y - routeLabelGap
+    const connectorDirection = normalizeVector({ x: labelX - point.x, y: labelY - point.y }) ?? {
+      x: 1,
+      y: -1,
+    }
+
+    placements.push({
+      point,
+      labelX,
+      labelY,
+      connectorStartX: point.x + connectorDirection.x * 58,
+      connectorStartY: point.y + connectorDirection.y * 58,
+      connectorEndX: labelX - connectorDirection.x * routeLabelRadius,
+      connectorEndY: labelY - connectorDirection.y * routeLabelRadius,
+    })
+  }
+
+  return placements
+}
+
+function getRouteDirection(points: RouteSvgPoint[], point: RouteSvgPoint): MapPan | undefined {
+  const index = points.indexOf(point)
+  const previous = points[index - 1]
+  const next = points[index + 1]
+
+  if (previous && next) {
+    return normalizeVector({
+      x: next.x - previous.x,
+      y: next.y - previous.y,
+    })
+  }
+
+  if (next) {
+    return normalizeVector({ x: next.x - point.x, y: next.y - point.y })
+  }
+
+  if (previous) {
+    return normalizeVector({ x: point.x - previous.x, y: point.y - previous.y })
+  }
+
+  return undefined
+}
+
+function normalizeVector(vector: MapPan): MapPan | undefined {
+  const length = Math.hypot(vector.x, vector.y)
+  if (length === 0) {
+    return undefined
+  }
+
+  return {
+    x: vector.x / length,
+    y: vector.y / length,
+  }
+}
+
+function dotVectors(left: MapPan, right: MapPan): number {
+  return left.x * right.x + left.y * right.y
+}
+
+function distanceBetween(left: MapPan, right: MapPan): number {
+  return Math.hypot(left.x - right.x, left.y - right.y)
+}
+
+function distanceToSegment(point: MapPan, start: MapPan, end: MapPan): number {
+  const segmentLengthSquared = (end.x - start.x) ** 2 + (end.y - start.y) ** 2
+
+  if (segmentLengthSquared === 0) {
+    return distanceBetween(point, start)
+  }
+
+  const projection =
+    ((point.x - start.x) * (end.x - start.x) + (point.y - start.y) * (end.y - start.y)) /
+    segmentLengthSquared
+  const clampedProjection = clampNumber(projection, 0, 1)
+
+  return distanceBetween(point, {
+    x: start.x + clampedProjection * (end.x - start.x),
+    y: start.y + clampedProjection * (end.y - start.y),
+  })
+}
+
+function clampRouteZoom(value: number): number {
+  return clampNumber(Number(value.toFixed(2)), routeMinZoom, routeMaxZoom)
+}
+
+function clampRoutePan(
+  pan: MapPan,
+  zoom: number,
+  stageElement: HTMLDivElement | null,
+): MapPan {
+  if (zoom <= routeMinZoom) {
+    return { x: 0, y: 0 }
+  }
+
+  if (!stageElement) {
+    return pan
+  }
+
+  const rect = stageElement.getBoundingClientRect()
+  const maxX = (rect.width * (zoom - 1)) / 2
+  const maxY = (rect.height * (zoom - 1)) / 2
+
+  return {
+    x: clampNumber(pan.x, -maxX, maxX),
+    y: clampNumber(pan.y, -maxY, maxY),
+  }
+}
+
+function clampNumber(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value))
 }
 
 function formatCoordinate(value: number | undefined): string {

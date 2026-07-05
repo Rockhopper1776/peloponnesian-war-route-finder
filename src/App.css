@@ -316,6 +316,55 @@ button:disabled {
   font-weight: 700;
 }
 
+.map-meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px 14px;
+}
+
+.map-view-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-icon-action {
+  width: 34px;
+  min-height: 34px;
+  padding: 0;
+  background: #ffffff;
+  color: #29465a;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.map-zoom-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #53616b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.map-zoom-control input {
+  width: 110px;
+}
+
+.map-zoom-readout {
+  min-width: 52px;
+  color: #15222b;
+  font-size: 13px;
+}
+
+.map-reset-action {
+  min-height: 34px;
+  padding: 0 10px;
+}
+
 .map-stage {
   position: relative;
   align-self: start;
@@ -328,10 +377,31 @@ button:disabled {
   box-shadow: 0 12px 34px rgba(31, 40, 51, 0.12);
 }
 
+.route-map-stage.route-map-zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.route-map-stage.route-map-panning {
+  cursor: grabbing;
+}
+
 .map-canvas {
   position: relative;
   width: 100%;
   height: 100%;
+}
+
+.route-map-canvas {
+  transform: translate3d(var(--route-pan-x), var(--route-pan-y), 0)
+    scale(var(--route-zoom));
+  transform-origin: center;
+  transition: transform 120ms ease-out;
+  will-change: transform;
+}
+
+.route-map-panning .route-map-canvas {
+  transition: none;
 }
 
 .pin-map-stage {
@@ -383,14 +453,23 @@ button:disabled {
   filter: drop-shadow(0 6px 5px rgba(64, 34, 20, 0.36));
 }
 
-.route-overlay-point text {
+.route-overlay-label line {
+  stroke: rgba(93, 68, 52, 0.5);
+  stroke-linecap: round;
+  stroke-width: 10;
+}
+
+.route-overlay-label circle {
+  fill: rgba(255, 255, 255, 0.96);
+  stroke: #6f7a80;
+  stroke-width: 10;
+  filter: drop-shadow(0 7px 7px rgba(31, 40, 51, 0.28));
+}
+
+.route-overlay-label text {
   fill: #15222b;
-  font-size: 82px;
+  font-size: 74px;
   font-weight: 900;
-  paint-order: stroke;
-  stroke: rgba(255, 255, 255, 0.9);
-  stroke-linejoin: round;
-  stroke-width: 18;
 }
 
 .pin-overlay-point {
@@ -732,6 +811,25 @@ button:disabled {
   .map-meta {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .map-meta-actions,
+  .map-view-controls {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .map-view-controls {
+    flex-wrap: wrap;
+  }
+
+  .map-zoom-control {
+    flex: 1;
+    min-width: 180px;
+  }
+
+  .map-zoom-control input {
+    width: 100%;
   }
 
   .workspace {

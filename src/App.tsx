@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { CSSProperties, KeyboardEvent, PointerEvent, WheelEvent } from 'react'
 import { defaultOptions, links, locations } from './data/peloponnesianWarMap'
 import { mapCoordinates } from './data/mapCoordinates'
@@ -79,6 +79,13 @@ type RouteLabelPlacement = {
   connectorEndY: number
 }
 type MapPan = { x: number; y: number }
+type RouteLocationTooltip = {
+  location: Location
+  routeIndex: number
+  x: number
+  y: number
+  placement: 'above' | 'below'
+}
 type RoutePanDrag = {
   pointerId: number
   startClientX: number
@@ -99,7 +106,7 @@ const routeLabelCandidates: MapPan[] = [
 ]
 
 function App() {
-  const routeMapStageRef = useRef<HTMLDivElement>(null)
+  const [routeMapStageElement, setRouteMapStageElement] = useState<HTMLDivElement | null>(null)
   const [isPinMode, setIsPinMode] = useState(false)
   const [originId, setOriginId] = useState('')
   const [destinationId, setDestinationId] = useState('')
@@ -111,6 +118,7 @@ function App() {
   const [routeZoom, setRouteZoom] = useState(routeMinZoom)
   const [routePan, setRoutePan] = useState<MapPan>({ x: 0, y: 0 })
   const [routePanDrag, setRoutePanDrag] = useState<RoutePanDrag | null>(null)
+  const [routeTooltip, setRouteTooltip] = useState<RouteLocationTooltip | null>(null)
   const [pinStatus, setPinStatus] = useState('')
   const [coordinateOverrides, setCoordinateOverrides] = useState(loadCoordinateOverrides)
   const activeMapCoordinates = useMemo(
@@ -237,8 +245,9 @@ function App() {
 
   const updateRouteZoom = (
     nextZoom: number,
-    stageElement: HTMLDivElement | null = routeMapStageRef.current,
+    stageElement: HTMLDivElement | null = routeMapStageElement,
   ) => {
+    setRouteTooltip(null)
     const clampedZoom = clampRouteZoom(nextZoom)
     setRouteZoom(clampedZoom)
     setRoutePan((current) => clampRoutePan(current, clampedZoom, stageElement))
@@ -252,6 +261,7 @@ function App() {
     setRouteZoom(routeMinZoom)
     setRoutePan({ x: 0, y: 0 })
     setRoutePanDrag(null)
+    setRouteTooltip(null)
   }
 
   const startRoutePan = (event: PointerEvent<HTMLDivElement>) => {
@@ -261,6 +271,7 @@ function App() {
 
     event.preventDefault()
     event.currentTarget.setPointerCapture(event.pointerId)
+    setRouteTooltip(null)
     setRoutePanDrag({
       pointerId: event.pointerId,
       startClientX: event.clientX,
@@ -303,6 +314,39 @@ function App() {
       routeZoom + (event.deltaY < 0 ? routeZoomStep : -routeZoomStep),
       event.currentTarget,
     )
+  }
+
+  const showRouteTooltip = (
+    location: Location,
+    routeIndex: number,
+    targetElement: SVGGraphicsElement,
+    stageElement: HTMLDivElement,
+  ) => {
+    const stageRect = stageElement.getBoundingClientRect()
+    const targetRect = targetElement.getBoundingClientRect()
+    const rawX = targetRect.left + targetRect.width / 2 - stageRect.left
+    const rawY = targetRect.top + targetRect.height / 2 - stageRect.top
+    const horizontalMargin = Math.min(170, Math.max(24, stageRect.width / 2 - 16))
+
+    setRouteTooltip({
+      location,
+      routeIndex,
+      x: clampNumber(rawX, horizontalMargin, stageRect.width - horizontalMargin),
+      y: clampNumber(rawY, 24, stageRect.height - 24),
+      placement: rawY < 170 ? 'below' : 'above',
+    })
+  }
+
+  const showRouteTooltipFromTarget = (
+    location: Location,
+    routeIndex: number,
+    targetElement: SVGGraphicsElement,
+  ) => {
+    if (!routeMapStageElement) {
+      return
+    }
+
+    showRouteTooltip(location, routeIndex, targetElement, routeMapStageElement)
   }
 
   const updateSelectedPin = (event: PointerEvent<HTMLDivElement>) => {
@@ -761,7 +805,7 @@ function App() {
           <div
             className={mapStageClassName}
             key={isPinMode ? 'pin-map' : 'route-map'}
-            ref={routeMapStageRef}
+            ref={setRouteMapStageElement}
             style={mapStageStyle}
             onPointerCancel={finishRoutePan}
             onPointerDown={startRoutePan}
@@ -790,9 +834,28 @@ function App() {
                   routeSvgPoints.map(({ location, x, y }, index) => (
                     <g className="route-overlay-point" key={`${location.id}-${index}`}>
                       <circle
+                        aria-label={getRouteLocationAriaLabel(location, index, routeSvgPoints.length)}
                         cx={x}
                         cy={y}
                         r={index === 0 ? 44 : 34}
+                        role="img"
+                        tabIndex={0}
+                        onBlur={() => setRouteTooltip(null)}
+                        onClick={(event) =>
+                          showRouteTooltipFromTarget(location, index, event.currentTarget)
+                        }
+                        onFocus={(event) =>
+                          showRouteTooltipFromTarget(location, index, event.currentTarget)
+                        }
+                        onMouseEnter={(event) =>
+                          showRouteTooltipFromTarget(location, index, event.currentTarget)
+                        }
+                        onMouseLeave={() => setRouteTooltip(null)}
+                        onPointerDown={(event) => event.stopPropagation()}
+                        onPointerEnter={(event) =>
+                          showRouteTooltipFromTarget(location, index, event.currentTarget)
+                        }
+                        onPointerLeave={() => setRouteTooltip(null)}
                       />
                     </g>
                   ))}
@@ -846,6 +909,29 @@ function App() {
                   ))}
               </svg>
             </div>
+            {!isPinMode && route.status === 'ready' && routeTooltip && (
+              <div
+                className="route-location-tooltip"
+                data-placement={routeTooltip.placement}
+                role="tooltip"
+                style={{ left: routeTooltip.x, top: routeTooltip.y }}
+              >
+                <div className="route-location-tooltip-header">
+                  <span>
+                    {getRouteLocationPositionLabel(routeTooltip.routeIndex, routeSvgPoints.length)}
+                  </span>
+                  <strong>{routeTooltip.location.name}</strong>
+                </div>
+                <dl>
+                  {getLocationAttributes(routeTooltip.location).map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
             {!isPinMode && route.status !== 'ready' && (
               <div className="map-empty">
                 {hasRouteEndpoints
@@ -1210,6 +1296,67 @@ function compareLocationsByName(left: Location, right: Location): number {
 function formatModes(modes: MovementMode[]): string {
   if (modes.length === 2) return 'Land/Sea'
   return modeLabels[modes[0]]
+}
+
+function getRouteLocationAriaLabel(
+  location: Location,
+  index: number,
+  routeLocationCount: number,
+): string {
+  return [
+    getRouteLocationPositionLabel(index, routeLocationCount),
+    location.name,
+    formatLocationKind(location.kind),
+    location.color ? `${location.color} map color` : undefined,
+    location.hasFortress ? 'fortress' : 'no fortress',
+  ]
+    .filter(Boolean)
+    .join(', ')
+}
+
+function getRouteLocationPositionLabel(index: number, routeLocationCount: number): string {
+  if (index === 0) {
+    return 'Start'
+  }
+
+  if (index === routeLocationCount - 1) {
+    return 'Destination'
+  }
+
+  return `Location ${index + 1}`
+}
+
+function getLocationAttributes(location: Location): Array<[string, string]> {
+  const attributes: Array<[string, string]> = [
+    ['Color', location.color ?? location.region.replace(/\s+area$/i, '')],
+    ['Type', formatLocationKind(location.kind)],
+    ['Fortress', location.hasFortress ? 'Yes' : 'No'],
+  ]
+
+  if (location.allegianceKey) {
+    attributes.push(['Allegiance rule', getSpecialAllegianceLabel(location.allegianceKey)])
+  }
+
+  if (location.controlKey) {
+    attributes.push(['Control rule', getSpecialControlLabel(location.controlKey)])
+  }
+
+  return attributes
+}
+
+function formatLocationKind(kind: Location['kind']): string {
+  return kind
+    .split('-')
+    .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
+    .join(' ')
+}
+
+function getSpecialAllegianceLabel(key: SpecialAllegianceKey): string {
+  return specialAllegiances.find(([candidate]) => candidate === key)?.[1] ?? key
+}
+
+function getSpecialControlLabel(key: SpecialControlKey): string {
+  return specialControls.find(([candidate]) => candidate === key)?.[1] ?? key
 }
 
 function getRouteCountLabel(count: number): string {

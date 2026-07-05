@@ -434,11 +434,12 @@ button:disabled {
 }
 
 .route-overlay {
-  pointer-events: none;
+  pointer-events: auto;
 }
 
 .route-overlay-line {
   fill: none;
+  pointer-events: none;
   stroke: rgba(196, 93, 49, 0.92);
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -447,10 +448,23 @@ button:disabled {
 }
 
 .route-overlay-point circle {
+  cursor: help;
   fill: #ffffff;
+  pointer-events: visiblePainted;
   stroke: #c45d31;
   stroke-width: 18;
   filter: drop-shadow(0 6px 5px rgba(64, 34, 20, 0.36));
+}
+
+.route-overlay-point circle:hover,
+.route-overlay-point circle:focus {
+  fill: #fff7f0;
+  stroke: #8b371c;
+  outline: none;
+}
+
+.route-overlay-label {
+  pointer-events: none;
 }
 
 .route-overlay-label line {
@@ -470,6 +484,97 @@ button:disabled {
   fill: #15222b;
   font-size: 74px;
   font-weight: 900;
+}
+
+.route-location-tooltip {
+  position: absolute;
+  z-index: 40;
+  width: min(300px, calc(100% - 32px));
+  padding: 12px;
+  border: 1px solid rgba(111, 122, 128, 0.38);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 14px 32px rgba(31, 40, 51, 0.22);
+  color: #1f2833;
+  pointer-events: none;
+}
+
+.route-location-tooltip[data-placement='above'] {
+  transform: translate(-50%, calc(-100% - 16px));
+}
+
+.route-location-tooltip[data-placement='below'] {
+  transform: translate(-50%, 16px);
+}
+
+.route-location-tooltip::after {
+  position: absolute;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid rgba(111, 122, 128, 0.38);
+  border-bottom: 1px solid rgba(111, 122, 128, 0.38);
+  background: rgba(255, 255, 255, 0.96);
+  content: '';
+}
+
+.route-location-tooltip[data-placement='above']::after {
+  bottom: -7px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.route-location-tooltip[data-placement='below']::after {
+  top: -7px;
+  transform: translateX(-50%) rotate(225deg);
+}
+
+.route-location-tooltip-header {
+  display: grid;
+  gap: 2px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #dce3df;
+}
+
+.route-location-tooltip-header span {
+  color: #647079;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.route-location-tooltip-header strong {
+  color: #15222b;
+  font-size: 16px;
+}
+
+.route-location-tooltip dl {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+}
+
+.route-location-tooltip dl div {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.route-location-tooltip dt,
+.route-location-tooltip dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.route-location-tooltip dt {
+  color: #647079;
+  font-weight: 800;
+}
+
+.route-location-tooltip dd {
+  color: #1f2833;
+  font-weight: 800;
 }
 
 .pin-overlay-point {

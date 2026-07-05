@@ -22,5 +22,32 @@ The importer lives at `scripts/import-route-graph-data.mjs` and accepts a compat
 npm run dev
 npm run lint
 npm run build
+npm run preview
+npm run preview:host
 node scripts/import-route-graph-data.mjs <entry-url>
+```
+
+## Production preview habit
+
+Use the dev server while actively editing:
+
+```bash
+npm.cmd run dev
+```
+
+Before committing or sharing a hosted build, test the built version:
+
+```bash
+npm.cmd run lint
+npm.cmd run build
+npm.cmd run preview
+```
+
+Then open the local preview URL that Vite prints, usually `http://localhost:4173/`.
+This serves the finished `dist` folder, which is closer to how the app will behave when hosted.
+
+For phone or tablet testing on the same network, use:
+
+```bash
+npm.cmd run preview:host
 ```

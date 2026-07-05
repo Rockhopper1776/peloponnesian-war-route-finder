@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
-import type { CSSProperties, KeyboardEvent, PointerEvent, WheelEvent } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react'
 import { defaultOptions, links, locations } from './data/peloponnesianWarMap'
 import { mapCoordinates } from './data/mapCoordinates'
 import type { MapCoordinate } from './data/mapCoordinates'
@@ -245,7 +245,7 @@ function App() {
     setOptions((current) => ({ ...current, ...nextOptions }))
   }
 
-  const updateRouteZoom = (
+  const updateRouteZoom = useCallback((
     nextZoom: number,
     stageElement: HTMLDivElement | null = routeMapStageElement,
   ) => {
@@ -253,7 +253,7 @@ function App() {
     const clampedZoom = clampRouteZoom(nextZoom)
     setRouteZoom(clampedZoom)
     setRoutePan((current) => clampRoutePan(current, clampedZoom, stageElement))
-  }
+  }, [routeMapStageElement])
 
   const adjustRouteZoom = (change: number) => {
     updateRouteZoom(routeZoom + change)
@@ -265,6 +265,25 @@ function App() {
     setRoutePanDrag(null)
     setRouteTooltip(null)
   }
+
+  useEffect(() => {
+    const stageElement = routeMapStageElement
+
+    if (!stageElement || isPinMode) {
+      return
+    }
+
+    const handleWheel = (event: WheelEvent) => {
+      event.preventDefault()
+      updateRouteZoom(
+        routeZoom + (event.deltaY < 0 ? routeZoomStep : -routeZoomStep),
+        stageElement,
+      )
+    }
+
+    stageElement.addEventListener('wheel', handleWheel, { passive: false })
+    return () => stageElement.removeEventListener('wheel', handleWheel)
+  }, [isPinMode, routeMapStageElement, routeZoom, updateRouteZoom])
 
   const startRoutePan = (event: PointerEvent<HTMLDivElement>) => {
     if (isPinMode || routeZoom <= routeMinZoom || event.button !== 0) {
@@ -304,18 +323,6 @@ function App() {
       event.currentTarget.releasePointerCapture(event.pointerId)
     }
     setRoutePanDrag(null)
-  }
-
-  const handleRouteMapWheel = (event: WheelEvent<HTMLDivElement>) => {
-    if (isPinMode) {
-      return
-    }
-
-    event.preventDefault()
-    updateRouteZoom(
-      routeZoom + (event.deltaY < 0 ? routeZoomStep : -routeZoomStep),
-      event.currentTarget,
-    )
   }
 
   const showRouteTooltip = (
@@ -835,7 +842,6 @@ function App() {
             onPointerLeave={finishRoutePan}
             onPointerMove={moveRoutePan}
             onPointerUp={finishRoutePan}
-            onWheel={handleRouteMapWheel}
           >
             <div
               className={`map-canvas${!isPinMode ? ' route-map-canvas' : ''}`}
@@ -1053,6 +1059,45 @@ function App() {
             </>
         </aside>}
       </section>
+
+      <footer className="about-credit" aria-label="About and credits">
+        <div className="about-credit-inner">
+          <div className="about-credit-copy">
+            <p className="eyebrow">About & Credit</p>
+            <h2>Unofficial Route Finder</h2>
+            <p>
+              Built as an independent player aid for <strong>Peloponnesian War</strong>, designed
+              by <strong>Mark Herman</strong> and published by{' '}
+              <a href="https://www.gmtgames.com/" rel="noreferrer" target="_blank">
+                GMT Games
+              </a>
+              .
+            </p>
+          </div>
+          <dl className="credit-list">
+            <div>
+              <dt>Game</dt>
+              <dd>Peloponnesian War</dd>
+            </div>
+            <div>
+              <dt>Designer</dt>
+              <dd>Mark Herman</dd>
+            </div>
+            <div>
+              <dt>Publisher</dt>
+              <dd>GMT Games</dd>
+            </div>
+            <div>
+              <dt>Status</dt>
+              <dd>Unofficial fan-made aid</dd>
+            </div>
+          </dl>
+          <p className="credit-note">
+            Peloponnesian War, its map, rules, names, and artwork are credited to their respective
+            rights holders. This route finder is not affiliated with or endorsed by GMT Games.
+          </p>
+        </div>
+      </footer>
     </main>
   )
 }

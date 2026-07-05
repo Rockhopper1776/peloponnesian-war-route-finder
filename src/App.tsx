@@ -589,32 +589,7 @@ function App() {
           ) : (
             <>
               <div className="control-section">
-                <h2>Route</h2>
-                <LocationSearchField
-                  fieldId="origin-select"
-                  label="From"
-                  locations={locations}
-                  value={originId}
-                  onChange={setOriginId}
-                />
-                <LocationSearchField
-                  fieldId="destination-select"
-                  label="To"
-                  locations={locations}
-                  value={destinationId}
-                  onChange={setDestinationId}
-                />
-                <button
-                  className="secondary-action app-reset-action route-reset-action"
-                  type="button"
-                  onClick={resetOptions}
-                >
-                  Reset
-                </button>
-              </div>
-
-              <div className="control-section">
-                <h2>Movement</h2>
+                <h2>Route Options</h2>
                 <label>
                   Active side
                   <select
@@ -648,57 +623,80 @@ function App() {
                   </select>
                 </label>
                 <p className="control-note">{movementProfileNotes[options.movementProfile]}</p>
+                <div className="route-option-group">
+                  <h3>Allegiance</h3>
+                  {specialAllegiances.map(([key, label]) => (
+                    <label key={key}>
+                      {label}
+                      <select
+                        value={options.allegiances[key]}
+                        onChange={(event) => updateAllegiance(key, event.target.value as Allegiance)}
+                      >
+                        {(Object.keys(allegianceLabels) as Allegiance[]).map((allegiance) => (
+                          <option key={allegiance} value={allegiance}>
+                            {allegianceLabels[allegiance]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                </div>
+                <div className="route-option-group">
+                  <h3>Control</h3>
+                  {specialControls.map(([key, label]) => (
+                    <label key={key}>
+                      {label}
+                      <select
+                        value={options.controls[key]}
+                        onChange={(event) => updateControl(key, event.target.value as Allegiance)}
+                      >
+                        {(Object.keys(allegianceLabels) as Allegiance[]).map((allegiance) => (
+                          <option key={allegiance} value={allegiance}>
+                            {allegianceLabels[allegiance]}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ))}
+                  <label className="check-control">
+                    <input
+                      checked={options.useCapeTaenarumSyracuse}
+                      type="checkbox"
+                      onChange={(event) =>
+                        updateOptions({ useCapeTaenarumSyracuse: event.target.checked })
+                      }
+                    />
+                    Cape Taenarum to Syracuse
+                  </label>
+                  <p className="control-note">
+                    Cape passage is player-side only; resolve its storm roll after selection.
+                  </p>
+                </div>
               </div>
 
               <div className="control-section">
-                <h2>Allegiance</h2>
-                {specialAllegiances.map(([key, label]) => (
-                  <label key={key}>
-                    {label}
-                    <select
-                      value={options.allegiances[key]}
-                      onChange={(event) => updateAllegiance(key, event.target.value as Allegiance)}
-                    >
-                      {(Object.keys(allegianceLabels) as Allegiance[]).map((allegiance) => (
-                        <option key={allegiance} value={allegiance}>
-                          {allegianceLabels[allegiance]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-              </div>
-
-              <div className="control-section">
-                <h2>Control</h2>
-                {specialControls.map(([key, label]) => (
-                  <label key={key}>
-                    {label}
-                    <select
-                      value={options.controls[key]}
-                      onChange={(event) => updateControl(key, event.target.value as Allegiance)}
-                    >
-                      {(Object.keys(allegianceLabels) as Allegiance[]).map((allegiance) => (
-                        <option key={allegiance} value={allegiance}>
-                          {allegianceLabels[allegiance]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ))}
-                <label className="check-control">
-                  <input
-                    checked={options.useCapeTaenarumSyracuse}
-                    type="checkbox"
-                    onChange={(event) =>
-                      updateOptions({ useCapeTaenarumSyracuse: event.target.checked })
-                    }
-                  />
-                  Cape Taenarum to Syracuse
-                </label>
-                <p className="control-note">
-                  Cape passage is player-side only; resolve its storm roll after selection.
-                </p>
+                <h2>Route</h2>
+                <LocationSearchField
+                  fieldId="origin-select"
+                  label="From"
+                  locations={locations}
+                  value={originId}
+                  onChange={setOriginId}
+                />
+                <LocationSearchField
+                  fieldId="destination-select"
+                  label="To"
+                  locations={locations}
+                  value={destinationId}
+                  onChange={setDestinationId}
+                />
+                <button
+                  className="secondary-action app-reset-action route-reset-action"
+                  type="button"
+                  onClick={resetOptions}
+                >
+                  Reset
+                </button>
               </div>
 
               <div className="control-section optional-section">

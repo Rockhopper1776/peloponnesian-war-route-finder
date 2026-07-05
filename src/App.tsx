@@ -469,16 +469,12 @@ function App() {
           <h1>Route Finder</h1>
         </div>
         <div className="header-actions">
-          <span className="data-badge">Full map data</span>
           <button
             className={isPinMode ? 'primary-action' : 'secondary-action'}
             type="button"
             onClick={() => setIsPinMode((current) => !current)}
           >
             {isPinMode ? 'Route mode' : 'Pin mode'}
-          </button>
-          <button className="secondary-action" type="button" onClick={resetOptions}>
-            Reset
           </button>
         </div>
       </header>
@@ -601,6 +597,13 @@ function App() {
                   value={destinationId}
                   onChange={setDestinationId}
                 />
+                <button
+                  className="secondary-action app-reset-action route-reset-action"
+                  type="button"
+                  onClick={resetOptions}
+                >
+                  Reset
+                </button>
               </div>
 
               <div className="control-section">
@@ -737,7 +740,7 @@ function App() {
         <section className="board-panel" aria-label="Route overview">
           <div className="map-meta">
             <div>
-              <p className="eyebrow">{isPinMode ? 'Map Pin Editor' : 'Imported LOC Graph'}</p>
+              {isPinMode && <p className="eyebrow">Map Pin Editor</p>}
               <h2>
                 {isPinMode
                   ? pinLocation.name
@@ -790,7 +793,7 @@ function App() {
                     type="button"
                     onClick={resetRouteView}
                   >
-                    Reset view
+                    Reset View
                   </button>
                 </div>
               )}
@@ -979,8 +982,8 @@ function App() {
                 <>
                   <div className="route-actions">
                     <span>{getRouteCountLabel(route.routes.length)}</span>
-                    <button className="secondary-action" type="button" onClick={selectRandomRoute}>
-                      Pick random
+                    <button className="random-route-action" type="button" onClick={selectRandomRoute}>
+                      Pick Random
                     </button>
                   </div>
 

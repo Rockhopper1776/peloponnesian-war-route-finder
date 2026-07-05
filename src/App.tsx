@@ -464,18 +464,14 @@ function App() {
   return (
     <main className="app-shell">
       <header className="app-header">
-        <div>
-          <p className="eyebrow">GMT Peloponnesian War</p>
-          <h1>Route Finder</h1>
+        <div className="app-title-group">
+          <h1>Peloponnesian War</h1>
+          <p className="game-credit">
+            Designed by <strong>Mark Herman</strong> | Published by <strong>GMT Games</strong>
+          </p>
         </div>
-        <div className="header-actions">
-          <button
-            className={isPinMode ? 'primary-action' : 'secondary-action'}
-            type="button"
-            onClick={() => setIsPinMode((current) => !current)}
-          >
-            {isPinMode ? 'Route mode' : 'Pin mode'}
-          </button>
+        <div className="app-tool-mark" aria-label="Route Finder">
+          <span>Route Finder</span>
         </div>
       </header>
 
@@ -577,6 +573,17 @@ function App() {
                   <summary>Coordinate file</summary>
                   <textarea className="coordinate-export" readOnly value={pinExportSource} />
                 </details>
+              </div>
+
+              <div className="control-section optional-section">
+                <h2>Optional</h2>
+                <button
+                  className="secondary-action full-action optional-mode-action"
+                  type="button"
+                  onClick={() => setIsPinMode(false)}
+                >
+                  Route Mode
+                </button>
               </div>
             </>
           ) : (
@@ -694,44 +701,53 @@ function App() {
                 </p>
               </div>
 
-              <div className="control-section">
-                <h2>Excluded</h2>
-                <div className="exclude-row">
-                  <select
-                    value={activePendingExcludeId}
-                    onChange={(event) => setPendingExcludeId(event.target.value)}
-                  >
-                    {availableExcludeLocations.map((location) => (
-                      <option key={location.id} value={location.id}>
-                        {location.name}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    className="secondary-action"
-                    disabled={!activePendingExcludeId || availableExcludeLocations.length === 0}
-                    type="button"
-                    onClick={addExcludedLocation}
-                  >
-                    Add
-                  </button>
-                </div>
-                <div className="chip-list" aria-label="Excluded locations">
-                  {options.excludedLocationIds.length === 0 ? (
-                    <span className="empty-state">None</span>
-                  ) : (
-                    options.excludedLocationIds.map((locationId) => (
-                      <button
-                        className="chip"
-                        key={locationId}
-                        type="button"
-                        onClick={() => removeExcludedLocation(locationId)}
-                      >
-                        {locationById.get(locationId)?.name ?? locationId}
-                      </button>
-                    ))
+              <div className="control-section optional-section">
+                <h2>Optional</h2>
+                <div className="optional-control">
+                  <span className="optional-control-title">Exclude</span>
+                  <div className="exclude-row">
+                    <select
+                      aria-label="Location to exclude"
+                      value={activePendingExcludeId}
+                      onChange={(event) => setPendingExcludeId(event.target.value)}
+                    >
+                      {availableExcludeLocations.map((location) => (
+                        <option key={location.id} value={location.id}>
+                          {location.name}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      className="secondary-action"
+                      disabled={!activePendingExcludeId || availableExcludeLocations.length === 0}
+                      type="button"
+                      onClick={addExcludedLocation}
+                    >
+                      Add
+                    </button>
+                  </div>
+                  {options.excludedLocationIds.length > 0 && (
+                    <div className="chip-list" aria-label="Excluded locations">
+                      {options.excludedLocationIds.map((locationId) => (
+                        <button
+                          className="chip"
+                          key={locationId}
+                          type="button"
+                          onClick={() => removeExcludedLocation(locationId)}
+                        >
+                          {locationById.get(locationId)?.name ?? locationId}
+                        </button>
+                      ))}
+                    </div>
                   )}
                 </div>
+                <button
+                  className="secondary-action full-action optional-mode-action"
+                  type="button"
+                  onClick={() => setIsPinMode(true)}
+                >
+                  Pin Mode
+                </button>
               </div>
             </>
           )}

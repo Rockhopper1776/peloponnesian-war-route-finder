@@ -1,4 +1,5 @@
 .app-shell {
+  --app-header-height: 96px;
   min-height: 100vh;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(239, 243, 241, 0.94)),
@@ -11,9 +12,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  padding: 24px 32px;
+  min-height: var(--app-header-height);
+  padding: 18px 32px;
   border-bottom: 1px solid #d5ddd9;
-  background: rgba(255, 255, 255, 0.9);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 244, 0.95)),
+    #ffffff;
 }
 
 .app-header h1,
@@ -26,8 +30,14 @@
 }
 
 .app-header h1 {
-  font-size: 32px;
+  font-size: 34px;
   line-height: 1.08;
+}
+
+.app-title-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
 }
 
 .eyebrow {
@@ -39,17 +49,47 @@
   text-transform: uppercase;
 }
 
-.header-actions {
-  display: flex;
+.app-title-group .eyebrow {
+  margin: 0;
+  color: #266a8a;
+}
+
+.game-credit {
+  margin: 0;
+  color: #53616b;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.game-credit strong {
+  color: #1f2833;
+  font-weight: 900;
+}
+
+.app-tool-mark {
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid #b8c6c0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 18px rgba(31, 40, 51, 0.08);
+  color: #164b66;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .workspace {
   display: grid;
   grid-template-columns: minmax(260px, 320px) minmax(440px, 1fr) minmax(280px, 360px);
-  height: calc(100vh - 89px);
-  min-height: 640px;
+  height: calc(100vh - var(--app-header-height));
+  min-height: 560px;
 }
 
 .workspace.pin-workspace {
@@ -254,6 +294,25 @@ button:disabled {
   margin-top: 14px;
 }
 
+.optional-control {
+  margin-top: 14px;
+}
+
+.optional-control-title {
+  display: block;
+  color: #53616b;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.optional-control .exclude-row {
+  margin-top: 8px;
+}
+
+.optional-mode-action {
+  margin-top: 16px;
+}
+
 .chip-list {
   display: flex;
   flex-wrap: wrap;
@@ -270,12 +329,6 @@ button:disabled {
   color: #7b4021;
   font-size: 13px;
   font-weight: 800;
-}
-
-.empty-state {
-  align-self: center;
-  color: #7d878f;
-  font-size: 13px;
 }
 
 .board-panel {

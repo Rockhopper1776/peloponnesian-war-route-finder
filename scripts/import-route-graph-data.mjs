@@ -42,17 +42,23 @@ function toKind(type) {
   return 'land'
 }
 
+function toLocationId(id) {
+  if (id === 'ATHENS') return 'Athens'
+  if (id === 'SPARTA') return 'Sparta'
+  return id
+}
+
 function isCorinthianIsthmusPair(from, to) {
   const pair = new Set([from, to])
   return pair.has('Corinth') && pair.has('Cenchrae')
 }
 
-function toModes(link, from) {
+function toModes(link, from, to) {
   const modes = []
 
   if (link.LandLOC) modes.push('land')
   if (link.SeaLOC) modes.push('naval')
-  if (isCorinthianIsthmusPair(from, link.Destination) && !modes.includes('naval')) {
+  if (isCorinthianIsthmusPair(from, to) && !modes.includes('naval')) {
     modes.push('naval')
   }
 
@@ -102,30 +108,36 @@ function slug(value) {
 
 function convertData(data) {
   const sourceLocations = Object.values(data.Locations).sort((a, b) =>
-    a.ID.localeCompare(b.ID),
+    toLocationId(a.ID).localeCompare(toLocationId(b.ID)),
   )
 
-  const locations = sourceLocations.map((location) => ({
-    id: location.ID,
-    name: location.ID,
-    kind: toKind(location.Type),
-    color: location.Color,
-    hasFortress: location.HasFortress,
-    ...getSpecialLocationFields(location.ID),
-  }))
+  const locations = sourceLocations.map((location) => {
+    const id = toLocationId(location.ID)
+
+    return {
+      id,
+      name: id,
+      kind: toKind(location.Type),
+      color: location.Color,
+      hasFortress: location.HasFortress,
+      ...getSpecialLocationFields(id),
+    }
+  })
 
   const links = []
 
   sourceLocations.forEach((location) => {
     location.Links.forEach((link, index) => {
-      const requirement = getLinkRequirement(location.ID, link.Destination)
-      const label = getLinkLabel(location.ID, link.Destination)
+      const from = toLocationId(location.ID)
+      const to = toLocationId(link.Destination)
+      const requirement = getLinkRequirement(from, to)
+      const label = getLinkLabel(from, to)
 
       links.push({
-        id: `${slug(location.ID)}-${slug(link.Destination)}-${index}`,
-        from: location.ID,
-        to: link.Destination,
-        modes: toModes(link, location.ID),
+        id: `${slug(from)}-${slug(to)}-${index}`,
+        from,
+        to,
+        modes: toModes(link, from, to),
         cost: 1,
         bidirectional: false,
         ...(label ? { label } : {}),

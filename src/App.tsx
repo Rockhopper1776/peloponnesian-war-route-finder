@@ -115,7 +115,7 @@ function App() {
   const [pendingExcludeId, setPendingExcludeId] = useState('Corcyra')
   const [options, setOptions] = useState<MovementOptions>(defaultOptions)
   const [routeSelection, setRouteSelection] = useState({ key: '', index: 0 })
-  const [pinLocationId, setPinLocationId] = useState('ATHENS')
+  const [pinLocationId, setPinLocationId] = useState('Athens')
   const [pinZoom, setPinZoom] = useState(1.75)
   const [routeZoom, setRouteZoom] = useState(routeMinZoom)
   const [routePan, setRoutePan] = useState<MapPan>({ x: 0, y: 0 })
@@ -1062,39 +1062,19 @@ function App() {
 
       <footer className="about-credit" aria-label="About and credits">
         <div className="about-credit-inner">
-          <div className="about-credit-copy">
-            <p className="eyebrow">About & Credit</p>
-            <h2>Unofficial Route Finder</h2>
-            <p>
-              Built as an independent player aid for <strong>Peloponnesian War</strong>, designed
-              by <strong>Mark Herman</strong> and published by{' '}
-              <a href="https://www.gmtgames.com/" rel="noreferrer" target="_blank">
-                GMT Games
-              </a>
-              .
-            </p>
-          </div>
-          <dl className="credit-list">
-            <div>
-              <dt>Game</dt>
-              <dd>Peloponnesian War</dd>
-            </div>
-            <div>
-              <dt>Designer</dt>
-              <dd>Mark Herman</dd>
-            </div>
-            <div>
-              <dt>Publisher</dt>
-              <dd>GMT Games</dd>
-            </div>
-            <div>
-              <dt>Status</dt>
-              <dd>Unofficial fan-made aid</dd>
-            </div>
-          </dl>
+          <p className="eyebrow">About & Credit</p>
+          <p>
+            Built as an independent player aid for <strong>Peloponnesian War</strong>, designed by{' '}
+            <strong>Mark Herman</strong> and published by{' '}
+            <a href="https://www.gmtgames.com/" rel="noreferrer" target="_blank">
+              GMT Games
+            </a>
+            .
+          </p>
           <p className="credit-note">
             Peloponnesian War, its map, rules, names, and artwork are credited to their respective
-            rights holders. This route finder is not affiliated with or endorsed by GMT Games.
+            rights holders. Use of the map has been granted by Mark Herman. This route finder is not
+            affiliated with or endorsed by GMT Games.
           </p>
         </div>
       </footer>

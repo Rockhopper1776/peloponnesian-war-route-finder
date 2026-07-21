@@ -1021,24 +1021,10 @@ button:disabled {
 
 .about-credit-inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-  gap: 22px 34px;
+  gap: 5px;
   max-width: 1280px;
-  padding: 26px 32px 30px;
+  padding: 15px 32px 17px;
   margin: 0 auto;
-}
-
-.about-credit-copy {
-  display: grid;
-  gap: 8px;
-}
-
-.about-credit h2 {
-  margin: 0;
-  color: #15222b;
-  font-size: 24px;
-  line-height: 1.15;
-  letter-spacing: 0;
 }
 
 .about-credit p {
@@ -1062,44 +1048,7 @@ button:disabled {
   text-decoration-color: rgba(123, 64, 33, 0.45);
 }
 
-.credit-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
-  padding: 0;
-  margin: 0;
-}
-
-.credit-list div {
-  padding-bottom: 10px;
-  border-bottom: 1px solid #dce3df;
-}
-
-.credit-list dt,
-.credit-list dd {
-  margin: 0;
-  line-height: 1.35;
-}
-
-.credit-list dt {
-  color: #69747d;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0;
-  text-transform: uppercase;
-}
-
-.credit-list dd {
-  margin-top: 3px;
-  color: #1f2833;
-  font-size: 14px;
-  font-weight: 900;
-}
-
 .credit-note {
-  grid-column: 1 / -1;
-  padding-top: 14px;
-  border-top: 1px solid #dce3df;
   font-size: 12px;
 }
 
@@ -1125,10 +1074,6 @@ button:disabled {
     grid-column: 1 / -1;
     border-top: 1px solid #d5ddd9;
     border-left: 0;
-  }
-
-  .about-credit-inner {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -1287,7 +1232,7 @@ button:disabled {
   }
 
   .about-credit-inner {
-    padding: 22px 20px 26px;
+    padding: 14px 20px 16px;
   }
 }
 
@@ -1404,15 +1349,7 @@ button:disabled {
   }
 
   .about-credit-inner {
-    padding: 20px 16px 24px;
-  }
-
-  .about-credit h2 {
-    font-size: 21px;
-  }
-
-  .credit-list {
-    grid-template-columns: minmax(0, 1fr);
+    padding: 13px 16px 15px;
   }
 }
 

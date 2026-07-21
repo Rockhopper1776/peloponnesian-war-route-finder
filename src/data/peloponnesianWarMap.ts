@@ -149,7 +149,7 @@ export const locations = [
     "hasFortress": false,
   },
   {
-    "id": "ATHENS",
+    "id": "Athens",
     "name": "Athens",
     "kind": "land",
     "color": "Green",
@@ -1187,7 +1187,7 @@ export const locations = [
     "hasFortress": true,
   },
   {
-    "id": "SPARTA",
+    "id": "Sparta",
     "name": "Sparta",
     "kind": "land",
     "color": "Red",
@@ -2166,7 +2166,7 @@ export const links = [
   },
   {
     "id": "athens-decelea-0",
-    "from": "ATHENS",
+    "from": "Athens",
     "to": "Decelea",
     "modes": [
       "land",
@@ -2177,7 +2177,7 @@ export const links = [
   },
   {
     "id": "athens-piraeus-1",
-    "from": "ATHENS",
+    "from": "Athens",
     "to": "Piraeus",
     "modes": [
       "land",
@@ -2188,7 +2188,7 @@ export const links = [
   },
   {
     "id": "athens-panactum-2",
-    "from": "ATHENS",
+    "from": "Athens",
     "to": "Panactum",
     "modes": [
       "land",
@@ -2232,7 +2232,7 @@ export const links = [
   {
     "id": "belmina-sparta-1",
     "from": "Belmina",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],
@@ -2477,7 +2477,7 @@ export const links = [
   {
     "id": "caryae-sparta-2",
     "from": "Caryae",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],
@@ -3114,7 +3114,7 @@ export const links = [
   {
     "id": "corone-sparta-0",
     "from": "Corone",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],
@@ -3324,7 +3324,7 @@ export const links = [
   {
     "id": "decelea-athens-2",
     "from": "Decelea",
-    "to": "ATHENS",
+    "to": "Athens",
     "modes": [
       "land",
       "naval"
@@ -3997,7 +3997,7 @@ export const links = [
   {
     "id": "gythium-sparta-0",
     "from": "Gythium",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],
@@ -6262,7 +6262,7 @@ export const links = [
   {
     "id": "panactum-athens-2",
     "from": "Panactum",
-    "to": "ATHENS",
+    "to": "Athens",
     "modes": [
       "land",
       "naval"
@@ -6668,7 +6668,7 @@ export const links = [
   {
     "id": "piraeus-athens-0",
     "from": "Piraeus",
-    "to": "ATHENS",
+    "to": "Athens",
     "modes": [
       "land"
     ],
@@ -6823,7 +6823,7 @@ export const links = [
   {
     "id": "prasiae-sparta-4",
     "from": "Prasiae",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],
@@ -7704,7 +7704,7 @@ export const links = [
   },
   {
     "id": "sparta-tegea-0",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Tegea",
     "modes": [
       "land"
@@ -7714,7 +7714,7 @@ export const links = [
   },
   {
     "id": "sparta-caryae-1",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Caryae",
     "modes": [
       "land"
@@ -7724,7 +7724,7 @@ export const links = [
   },
   {
     "id": "sparta-prasiae-2",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Prasiae",
     "modes": [
       "land"
@@ -7734,7 +7734,7 @@ export const links = [
   },
   {
     "id": "sparta-gythium-3",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Gythium",
     "modes": [
       "land"
@@ -7744,7 +7744,7 @@ export const links = [
   },
   {
     "id": "sparta-corone-4",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Corone",
     "modes": [
       "land"
@@ -7754,7 +7754,7 @@ export const links = [
   },
   {
     "id": "sparta-belmina-5",
-    "from": "SPARTA",
+    "from": "Sparta",
     "to": "Belmina",
     "modes": [
       "land"
@@ -8137,7 +8137,7 @@ export const links = [
   {
     "id": "tegea-sparta-1",
     "from": "Tegea",
-    "to": "SPARTA",
+    "to": "Sparta",
     "modes": [
       "land"
     ],

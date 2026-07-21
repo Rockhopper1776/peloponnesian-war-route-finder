@@ -108,11 +108,9 @@ function convertData(data) {
   const locations = sourceLocations.map((location) => ({
     id: location.ID,
     name: location.ID,
-    region: `${location.Color} area`,
     kind: toKind(location.Type),
     color: location.Color,
     hasFortress: location.HasFortress,
-    sourceType: location.Type,
     ...getSpecialLocationFields(location.ID),
   }))
 

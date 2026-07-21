@@ -1261,7 +1261,7 @@ function LocationSearchField({
                   onMouseEnter={() => setActiveSuggestionIndex(index)}
                 >
                   <span>{location.name}</span>
-                  <small>{location.region}</small>
+                  <small>{formatLocationSummary(location)}</small>
                 </button>
               </li>
             ))}
@@ -1396,7 +1396,7 @@ function getRouteLocationPositionLabel(index: number, routeLocationCount: number
 
 function getLocationAttributes(location: Location): Array<[string, string]> {
   const attributes: Array<[string, string]> = [
-    ['Color', location.color ?? location.region.replace(/\s+area$/i, '')],
+    ['Color', location.color ?? 'Not specified'],
     ['Type', formatLocationKind(location.kind)],
     ['Fortress', location.hasFortress ? 'Yes' : 'No'],
   ]
@@ -1410,6 +1410,10 @@ function getLocationAttributes(location: Location): Array<[string, string]> {
   }
 
   return attributes
+}
+
+function formatLocationSummary(location: Location): string {
+  return [location.color, formatLocationKind(location.kind)].filter(Boolean).join(' ')
 }
 
 function formatLocationKind(kind: Location['kind']): string {

@@ -4,7 +4,6 @@ export const locations: Location[] = [
   {
     id: 'corcyra',
     name: 'Corcyra',
-    region: 'Ionian Sea',
     kind: 'island',
     x: 12,
     y: 36,
@@ -12,7 +11,6 @@ export const locations: Location[] = [
   {
     id: 'naupactus',
     name: 'Naupactus',
-    region: 'Gulf of Corinth',
     kind: 'port',
     x: 31,
     y: 49,
@@ -21,7 +19,6 @@ export const locations: Location[] = [
   {
     id: 'delphi',
     name: 'Delphi',
-    region: 'Phocis',
     kind: 'polis',
     x: 40,
     y: 44,
@@ -29,7 +26,6 @@ export const locations: Location[] = [
   {
     id: 'thebes',
     name: 'Thebes',
-    region: 'Boeotia',
     kind: 'polis',
     x: 53,
     y: 43,
@@ -37,7 +33,6 @@ export const locations: Location[] = [
   {
     id: 'plataea',
     name: 'Plataea',
-    region: 'Boeotia',
     kind: 'polis',
     x: 55,
     y: 48,
@@ -45,7 +40,6 @@ export const locations: Location[] = [
   {
     id: 'megara',
     name: 'Megara',
-    region: 'Megaris',
     kind: 'polis',
     x: 49,
     y: 52,
@@ -53,7 +47,6 @@ export const locations: Location[] = [
   {
     id: 'corinth',
     name: 'Corinth',
-    region: 'Corinthia',
     kind: 'polis',
     x: 43,
     y: 55,
@@ -61,7 +54,6 @@ export const locations: Location[] = [
   {
     id: 'athens',
     name: 'Athens',
-    region: 'Attica',
     kind: 'polis',
     x: 60,
     y: 54,
@@ -69,7 +61,6 @@ export const locations: Location[] = [
   {
     id: 'piraeus',
     name: 'Piraeus',
-    region: 'Attica',
     kind: 'port',
     x: 57,
     y: 59,
@@ -77,7 +68,6 @@ export const locations: Location[] = [
   {
     id: 'argos',
     name: 'Argos',
-    region: 'Argolid',
     kind: 'polis',
     x: 45,
     y: 64,
@@ -86,7 +76,6 @@ export const locations: Location[] = [
   {
     id: 'sparta',
     name: 'Sparta',
-    region: 'Laconia',
     kind: 'polis',
     x: 47,
     y: 77,
@@ -94,7 +83,6 @@ export const locations: Location[] = [
   {
     id: 'pylos',
     name: 'Pylos',
-    region: 'Messenia',
     kind: 'port',
     x: 35,
     y: 80,
@@ -102,7 +90,6 @@ export const locations: Location[] = [
   {
     id: 'cape-taenarum',
     name: 'Cape Taenarum',
-    region: 'Laconia',
     kind: 'strait',
     x: 46,
     y: 90,
@@ -110,7 +97,6 @@ export const locations: Location[] = [
   {
     id: 'syracuse',
     name: 'Syracuse',
-    region: 'Sicily',
     kind: 'port',
     x: 10,
     y: 86,
@@ -119,7 +105,6 @@ export const locations: Location[] = [
   {
     id: 'potidaea',
     name: 'Potidaea',
-    region: 'Chalcidice',
     kind: 'port',
     x: 61,
     y: 29,
@@ -127,7 +112,6 @@ export const locations: Location[] = [
   {
     id: 'amphipolis',
     name: 'Amphipolis',
-    region: 'Thrace',
     kind: 'polis',
     x: 67,
     y: 22,
@@ -136,7 +120,6 @@ export const locations: Location[] = [
   {
     id: 'lesbos',
     name: 'Lesbos',
-    region: 'Aegean Sea',
     kind: 'island',
     x: 77,
     y: 32,
@@ -144,7 +127,6 @@ export const locations: Location[] = [
   {
     id: 'byzantium',
     name: 'Byzantium',
-    region: 'Hellespont',
     kind: 'port',
     x: 89,
     y: 13,
@@ -153,7 +135,6 @@ export const locations: Location[] = [
   {
     id: 'chios',
     name: 'Chios',
-    region: 'Aegean Sea',
     kind: 'island',
     x: 76,
     y: 47,
@@ -161,7 +142,6 @@ export const locations: Location[] = [
   {
     id: 'miletus',
     name: 'Miletus',
-    region: 'Ionia',
     kind: 'port',
     x: 87,
     y: 57,
@@ -169,7 +149,6 @@ export const locations: Location[] = [
   {
     id: 'rhodes',
     name: 'Rhodes',
-    region: 'Dodecanese',
     kind: 'island',
     x: 88,
     y: 76,

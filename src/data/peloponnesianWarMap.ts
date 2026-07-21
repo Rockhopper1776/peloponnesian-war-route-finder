@@ -9,1744 +9,1358 @@ export const locations = [
   {
     "id": "Abdera",
     "name": "Abdera",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Abydos",
     "name": "Abydos",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Acragas",
     "name": "Acragas",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Aegina",
     "name": "Aegina",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Aegitium",
     "name": "Aegitium",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Aeniania",
     "name": "Aeniania",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Aetolia",
     "name": "Aetolia",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Ambracia",
     "name": "Ambracia",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Amorgos",
     "name": "Amorgos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Amphilochia",
     "name": "Amphilochia",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Amphipolis",
     "name": "Amphipolis",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal",
     "controlKey": "amphipolis"
   },
   {
     "id": "Amphisa",
     "name": "Amphisa",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Anactorium",
     "name": "Anactorium",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Andros",
     "name": "Andros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Antandrus",
     "name": "Antandrus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Arginusae",
     "name": "Arginusae",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Argos",
     "name": "Argos",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Coastal",
     "allegianceKey": "argos"
   },
   {
     "id": "Asine",
     "name": "Asine",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Astacus",
     "name": "Astacus",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Astipal",
     "name": "Astipal",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "ATHENS",
     "name": "Athens",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Atlante",
     "name": "Atlante",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Belmina",
     "name": "Belmina",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Byzantium",
     "name": "Byzantium",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal",
     "controlKey": "byzantium"
   },
   {
     "id": "Camarina",
     "name": "Camarina",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Camirus",
     "name": "Camirus",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Cape Seyllaeum",
     "name": "Cape Seyllaeum",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cape Taenarum",
     "name": "Cape Taenarum",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cardia",
     "name": "Cardia",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Caryae",
     "name": "Caryae",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Carystos",
     "name": "Carystos",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Catana",
     "name": "Catana",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cenchrae",
     "name": "Cenchrae",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cephallenia",
     "name": "Cephallenia",
-    "region": "Yellow area",
     "kind": "island",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Chalce",
     "name": "Chalce",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Chalcis",
     "name": "Chalcis",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Charonea",
     "name": "Charonea",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Chios",
     "name": "Chios",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Clazomenae",
     "name": "Clazomenae",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cleonae",
     "name": "Cleonae",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Cnidus",
     "name": "Cnidus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Colophon",
     "name": "Colophon",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Corcyra",
     "name": "Corcyra",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Corinth",
     "name": "Corinth",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Corone",
     "name": "Corone",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cyllere",
     "name": "Cyllere",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cyme",
     "name": "Cyme",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Cythera",
     "name": "Cythera",
-    "region": "Red area",
     "kind": "island",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Cytinium",
     "name": "Cytinium",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Cyzicus",
     "name": "Cyzicus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Decelea",
     "name": "Decelea",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Delium",
     "name": "Delium",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Delos",
     "name": "Delos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Delphi",
     "name": "Delphi",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Dium",
     "name": "Dium",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Dolopia",
     "name": "Dolopia",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Dyme",
     "name": "Dyme",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Elaeus",
     "name": "Elaeus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Elis",
     "name": "Elis",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Enna",
     "name": "Enna",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Ephesus",
     "name": "Ephesus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Epidamnos",
     "name": "Epidamnos",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Epidaurus",
     "name": "Epidaurus",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Epidaurus Limera",
     "name": "Epidaurus Limera",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Eretria",
     "name": "Eretria",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Erineus",
     "name": "Erineus",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Erythrae",
     "name": "Erythrae",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Eupalium",
     "name": "Eupalium",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Gela",
     "name": "Gela",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Gythium",
     "name": "Gythium",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Halicarnarsus",
     "name": "Halicarnarsus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Helorus",
     "name": "Helorus",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Heraclea",
     "name": "Heraclea",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Hermione",
     "name": "Hermione",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Himera",
     "name": "Himera",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Histiaea",
     "name": "Histiaea",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Iasus",
     "name": "Iasus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Icaros",
     "name": "Icaros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Idhra",
     "name": "Idhra",
-    "region": "Red area",
     "kind": "island",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Idomene",
     "name": "Idomene",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Imbros",
     "name": "Imbros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Ios",
     "name": "Ios",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Ithaca",
     "name": "Ithaca",
-    "region": "Yellow area",
     "kind": "island",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Kaliminos",
     "name": "Kaliminos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Kea",
     "name": "Kea",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Kithnos",
     "name": "Kithnos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Kos",
     "name": "Kos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Lampsacus",
     "name": "Lampsacus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Larisa",
     "name": "Larisa",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Leontini",
     "name": "Leontini",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Lepreum",
     "name": "Lepreum",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Leros",
     "name": "Leros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Leucas",
     "name": "Leucas",
-    "region": "Red area",
     "kind": "island",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Lilybaeum",
     "name": "Lilybaeum",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Limnos",
     "name": "Limnos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Lindus",
     "name": "Lindus",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Liparian Is.",
     "name": "Liparian Is.",
-    "region": "Yellow area",
     "kind": "island",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Locri",
     "name": "Locri",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Loryma",
     "name": "Loryma",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Macedonia",
     "name": "Macedonia",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Magnesia",
     "name": "Magnesia",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Mantinea",
     "name": "Mantinea",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Maraneia",
     "name": "Maraneia",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Marathon",
     "name": "Marathon",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Megara",
     "name": "Megara",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Melos",
     "name": "Melos",
-    "region": "Red area",
     "kind": "island",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Messina",
     "name": "Messina",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Methana",
     "name": "Methana",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Methone",
     "name": "Methone",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Methydrum",
     "name": "Methydrum",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Methymna",
     "name": "Methymna",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Mikonos",
     "name": "Mikonos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Miletus",
     "name": "Miletus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Mycenae",
     "name": "Mycenae",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Mytilene",
     "name": "Mytilene",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Naupactus",
     "name": "Naupactus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal",
     "controlKey": "naupactus"
   },
   {
     "id": "Naxos",
     "name": "Naxos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Nemea",
     "name": "Nemea",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Oeniadae",
     "name": "Oeniadae",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Oeta",
     "name": "Oeta",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Olizon",
     "name": "Olizon",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Olpae",
     "name": "Olpae",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Olympia",
     "name": "Olympia",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Olynthus",
     "name": "Olynthus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Orchomenus",
     "name": "Orchomenus",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Oronae",
     "name": "Oronae",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Oropus",
     "name": "Oropus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Panactum",
     "name": "Panactum",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Panormus",
     "name": "Panormus",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Panormus (Sicily)",
     "name": "Panormus (Sicily)",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Paros",
     "name": "Paros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Patmos",
     "name": "Patmos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Patrae",
     "name": "Patrae",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pegae",
     "name": "Pegae",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pela",
     "name": "Pela",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Perinthus",
     "name": "Perinthus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pharsalus",
     "name": "Pharsalus",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Pheia",
     "name": "Pheia",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Philius",
     "name": "Philius",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Phocaea",
     "name": "Phocaea",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Piraeus",
     "name": "Piraeus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Platea",
     "name": "Platea",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Potidaea",
     "name": "Potidaea",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Prasiae",
     "name": "Prasiae",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Priene",
     "name": "Priene",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Proconneus",
     "name": "Proconneus",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Psara",
     "name": "Psara",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Pteleum",
     "name": "Pteleum",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pydna",
     "name": "Pydna",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pygela",
     "name": "Pygela",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Pylos",
     "name": "Pylos",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Rhegium",
     "name": "Rhegium",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Salamis",
     "name": "Salamis",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Samos",
     "name": "Samos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Samothraki",
     "name": "Samothraki",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Sardis",
     "name": "Sardis",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Scione",
     "name": "Scione",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Segesta",
     "name": "Segesta",
-    "region": "Yellow area",
     "kind": "land",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Selinus",
     "name": "Selinus",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Serifos",
     "name": "Serifos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Sicyon",
     "name": "Sicyon",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Sifnos",
     "name": "Sifnos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Sigeum",
     "name": "Sigeum",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Siphae",
     "name": "Siphae",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Siros",
     "name": "Siros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Skiros",
     "name": "Skiros",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Smyrna",
     "name": "Smyrna",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Sollum",
     "name": "Sollum",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "SPARTA",
     "name": "Sparta",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Land"
   },
   {
     "id": "Sporades",
     "name": "Sporades",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Stagirus",
     "name": "Stagirus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Stratus",
     "name": "Stratus",
-    "region": "Green area",
     "kind": "land",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Sunium",
     "name": "Sunium",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Sybota",
     "name": "Sybota",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Syme",
     "name": "Syme",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Syracuse",
     "name": "Syracuse",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal",
     "allegianceKey": "syracuse"
   },
   {
     "id": "Tanagra",
     "name": "Tanagra",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Taras",
     "name": "Taras",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Tegea",
     "name": "Tegea",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Teichum",
     "name": "Teichum",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Tenedos",
     "name": "Tenedos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Teos",
     "name": "Teos",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Thasos",
     "name": "Thasos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Island"
   },
   {
     "id": "Thebes",
     "name": "Thebes",
-    "region": "Red area",
     "kind": "land",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Land"
   },
   {
     "id": "Thera",
     "name": "Thera",
-    "region": "Red area",
     "kind": "island",
     "color": "Red",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Thermopylae",
     "name": "Thermopylae",
-    "region": "Yellow area",
     "kind": "coastal",
     "color": "Yellow",
     "hasFortress": false,
-    "sourceType": "Coastal"
   },
   {
     "id": "Thyrea",
     "name": "Thyrea",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Thyssus",
     "name": "Thyssus",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Tinos",
     "name": "Tinos",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   },
   {
     "id": "Torone",
     "name": "Torone",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Triopium",
     "name": "Triopium",
-    "region": "Green area",
     "kind": "coastal",
     "color": "Green",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Troezen",
     "name": "Troezen",
-    "region": "Red area",
     "kind": "coastal",
     "color": "Red",
     "hasFortress": true,
-    "sourceType": "Coastal"
   },
   {
     "id": "Zacynthus",
     "name": "Zacynthus",
-    "region": "Green area",
     "kind": "island",
     "color": "Green",
     "hasFortress": false,
-    "sourceType": "Island"
   }
 ] satisfies Location[]
 

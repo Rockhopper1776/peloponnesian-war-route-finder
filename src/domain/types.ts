@@ -16,16 +16,16 @@ export type SpecialAllegianceKey = 'argos' | 'syracuse'
 
 export type LocationKind = 'land' | 'coastal' | 'island' | 'polis' | 'port' | 'strait'
 
+export type MapColor = 'Green' | 'Red' | 'Yellow'
+
 export interface Location {
   id: string
   name: string
-  region: string
   kind: LocationKind
   x?: number
   y?: number
-  color?: 'Green' | 'Red' | 'Yellow' | string
+  color?: MapColor
   hasFortress?: boolean
-  sourceType?: string
   allegianceKey?: SpecialAllegianceKey
   controlKey?: SpecialControlKey
 }

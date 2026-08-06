@@ -170,6 +170,32 @@ input[type='text'] {
   position: relative;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.location-search-input[data-validation-state='valid'] {
+  border-color: #4d9365;
+  background: #f2faf5;
+  color: #176c36;
+  font-weight: 800;
+}
+
+.location-search-input[data-validation-state='invalid'] {
+  border-color: #b85d58;
+  background: #fff5f4;
+  color: #a12822;
+  font-weight: 800;
+}
+
 .location-suggestion-list {
   position: absolute;
   z-index: 30;
@@ -826,6 +852,13 @@ button:disabled {
   border-color: #d8b28e;
   background: #fff7f0;
   color: #7b4021;
+}
+
+.notice.invalid-destination-card {
+  border-color: #b85d58;
+  background: #fff5f4;
+  color: #8f221d;
+  line-height: 1.45;
 }
 
 .notice ul {

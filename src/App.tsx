@@ -14,7 +14,7 @@ import type {
   SpecialAllegianceKey,
   SpecialControlKey,
 } from './domain/types'
-import { findRoute } from './lib/routing'
+import { findRoute, getValidDestinationIds, getValidOriginIds } from './lib/routing'
 import boardMap from '../PelopWar_map-120.jpg'
 import './App.css'
 
@@ -67,7 +67,13 @@ const coordinateOverrideStorageKey = 'peloponnesian-war-route-finder.map-coordin
 const routeMinZoom = 1
 const routeMaxZoom = 3
 const routeZoomStep = 0.25
+const routeValidityStatusId = 'route-validity-status'
+const validDestinationMessage =
+  'That destination is valid with the selected movement settings'
+const invalidDestinationMessage =
+  'That destination is not a valid destination with the selected movement settings'
 const canUsePinMode = import.meta.env.DEV || import.meta.env.VITE_ENABLE_PIN_MODE === 'true'
+type LocationInputValidity = 'neutral' | 'valid' | 'invalid'
 type RouteMapPoint = { location: Location; coordinate: MapCoordinate }
 type RouteSvgPoint = RouteMapPoint & { x: number; y: number }
 type RouteLabelPlacement = {
@@ -112,6 +118,11 @@ function App() {
   const isPinMode = canUsePinMode && requestedPinMode
   const [originId, setOriginId] = useState('')
   const [destinationId, setDestinationId] = useState('')
+  const [originDraftValidity, setOriginDraftValidity] =
+    useState<LocationInputValidity>('neutral')
+  const [destinationDraftValidity, setDestinationDraftValidity] =
+    useState<LocationInputValidity>('neutral')
+  const [routeFieldResetKey, setRouteFieldResetKey] = useState(0)
   const [pendingExcludeId, setPendingExcludeId] = useState('Corcyra')
   const [options, setOptions] = useState<MovementOptions>(defaultOptions)
   const [routeSelection, setRouteSelection] = useState({ key: '', index: 0 })
@@ -154,6 +165,37 @@ function App() {
           },
     [destinationId, hasRouteEndpoints, options, originId],
   )
+  const validDestinationIds = useMemo(
+    () =>
+      originId
+        ? getValidDestinationIds(locations, links, originId, options)
+        : undefined,
+    [options, originId],
+  )
+  const validOriginIds = useMemo(
+    () =>
+      destinationId
+        ? getValidOriginIds(locations, links, destinationId, options)
+        : undefined,
+    [destinationId, options],
+  )
+  const draftValidities = [originDraftValidity, destinationDraftValidity]
+  const routeInputValidity: LocationInputValidity = hasRouteEndpoints
+    ? route.status === 'ready'
+      ? 'valid'
+      : 'invalid'
+    : draftValidities.includes('invalid')
+      ? 'invalid'
+      : draftValidities.includes('valid')
+        ? 'valid'
+        : 'neutral'
+  const showInvalidDestinationCard = routeInputValidity === 'invalid'
+  const routeValidityStatus =
+    routeInputValidity === 'valid'
+      ? validDestinationMessage
+      : routeInputValidity === 'invalid'
+        ? invalidDestinationMessage
+        : ''
   const selectedRouteIndex =
     routeSelection.key === routeSelectionKey ? routeSelection.index : 0
   const selectedRoute =
@@ -455,6 +497,9 @@ function App() {
     setOptions(defaultOptions)
     setOriginId('')
     setDestinationId('')
+    setOriginDraftValidity('neutral')
+    setDestinationDraftValidity('neutral')
+    setRouteFieldResetKey((current) => current + 1)
     setPendingExcludeId('Corcyra')
     resetRouteView()
   }
@@ -689,18 +734,35 @@ function App() {
                 <h2>Route</h2>
                 <LocationSearchField
                   fieldId="origin-select"
+                  inputValidity={routeInputValidity}
+                  key={`origin-${routeFieldResetKey}`}
                   label="From"
                   locations={locations}
+                  validationDescriptionId={routeValidityStatusId}
+                  validLocationIds={validOriginIds}
                   value={originId}
                   onChange={setOriginId}
+                  onDraftValidityChange={setOriginDraftValidity}
                 />
                 <LocationSearchField
                   fieldId="destination-select"
+                  inputValidity={routeInputValidity}
+                  key={`destination-${routeFieldResetKey}`}
                   label="To"
                   locations={locations}
+                  validationDescriptionId={routeValidityStatusId}
+                  validLocationIds={validDestinationIds}
                   value={destinationId}
                   onChange={setDestinationId}
+                  onDraftValidityChange={setDestinationDraftValidity}
                 />
+                <p
+                  aria-live="polite"
+                  className="visually-hidden"
+                  id={routeValidityStatusId}
+                >
+                  {routeValidityStatus}
+                </p>
                 <button
                   className="secondary-action app-reset-action route-reset-action"
                   type="button"
@@ -983,24 +1045,13 @@ function App() {
                 <h2>{routeSummaryLabel}</h2>
               </div>
 
-              {!hasRouteEndpoints && (
+              {!hasRouteEndpoints && !showInvalidDestinationCard && (
                 <div className="notice">Select a From and To location.</div>
               )}
 
-              {route.status === 'same-location' && (
-                <div className="notice">Origin and destination match.</div>
-              )}
-
-              {hasRouteEndpoints && route.status === 'no-route' && (
-                <div className="notice strong">
-                  Route unavailable
-                  {route.blockedReasons.length > 0 && (
-                    <ul>
-                      {route.blockedReasons.map((reason) => (
-                        <li key={reason}>{reason}</li>
-                      ))}
-                    </ul>
-                  )}
+              {showInvalidDestinationCard && (
+                <div className="notice strong invalid-destination-card">
+                  {invalidDestinationMessage}
                 </div>
               )}
 
@@ -1084,16 +1135,24 @@ function App() {
 
 function LocationSearchField({
   fieldId,
+  inputValidity,
   label,
   locations: locationOptions,
+  validationDescriptionId,
+  validLocationIds,
   value,
   onChange,
+  onDraftValidityChange,
 }: {
   fieldId: string
+  inputValidity: LocationInputValidity
   label: string
   locations: Location[]
+  validationDescriptionId: string
+  validLocationIds?: ReadonlySet<string>
   value: string
   onChange: (locationId: string) => void
+  onDraftValidityChange: (validity: LocationInputValidity) => void
 }) {
   const selectedLocation = locationOptions.find((location) => location.id === value)
   const selectedName = selectedLocation?.name ?? value
@@ -1105,13 +1164,37 @@ function LocationSearchField({
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(0)
   const query = draft.locationId === value ? draft.query : selectedName
   const listId = `${fieldId}-options`
-  const suggestions = useMemo(
-    () => getLocationSuggestions(query, locationOptions),
-    [locationOptions, query],
+  const selectableLocations = useMemo(
+    () =>
+      validLocationIds
+        ? locationOptions.filter((location) => validLocationIds.has(location.id))
+        : locationOptions,
+    [locationOptions, validLocationIds],
   )
+  const suggestions = useMemo(
+    () => getLocationSuggestions(query, selectableLocations),
+    [query, selectableLocations],
+  )
+  const draftValidity = useMemo<LocationInputValidity>(() => {
+    if (!validLocationIds || !normalizeLocationQuery(query)) {
+      return 'neutral'
+    }
+
+    const exactMatch = findExactLocationMatch(query, locationOptions)
+    if (exactMatch) {
+      return validLocationIds.has(exactMatch.id) ? 'valid' : 'invalid'
+    }
+
+    return suggestions.length > 0 ? 'valid' : 'invalid'
+  }, [locationOptions, query, suggestions.length, validLocationIds])
+  const displayedValidity = draftValidity === 'neutral' ? inputValidity : draftValidity
   const shouldShowSuggestions = isSuggestionListOpen && suggestions.length > 0
   const visibleSuggestionIndex = Math.min(activeSuggestionIndex, Math.max(suggestions.length - 1, 0))
   const activeSuggestion = suggestions[visibleSuggestionIndex] ?? suggestions[0]
+
+  useEffect(() => {
+    onDraftValidityChange(draftValidity)
+  }, [draftValidity, onDraftValidityChange])
 
   const applyLocation = (location: Location) => {
     onChange(location.id)
@@ -1124,28 +1207,25 @@ function LocationSearchField({
   }
 
   const updateQuery = (nextQuery: string) => {
+    const exactMatch = findExactLocationMatch(nextQuery, selectableLocations)
+    const nextLocationId = exactMatch?.id ?? ''
+
     setDraft({
-      locationId: value,
+      locationId: nextLocationId,
       query: nextQuery,
     })
     setIsSuggestionListOpen(Boolean(normalizeLocationQuery(nextQuery)))
     setActiveSuggestionIndex(0)
 
-    if (!normalizeLocationQuery(nextQuery)) {
-      onChange('')
-      return
-    }
-
-    const exactMatch = findExactLocationMatch(nextQuery, locationOptions)
-    if (exactMatch) {
-      onChange(exactMatch.id)
+    if (nextLocationId !== value) {
+      onChange(nextLocationId)
     }
   }
 
-  const resolveQuery = () => {
+  const resolveQuery = (resolvedQuery: string) => {
     setIsSuggestionListOpen(false)
 
-    if (!normalizeLocationQuery(query)) {
+    if (!normalizeLocationQuery(resolvedQuery)) {
       onChange('')
       setDraft({
         locationId: '',
@@ -1154,16 +1234,25 @@ function LocationSearchField({
       return
     }
 
-    const exactMatch = findExactLocationMatch(query, locationOptions)
+    const exactMatch = findExactLocationMatch(resolvedQuery, selectableLocations)
     if (exactMatch) {
       applyLocation(exactMatch)
       return
     }
 
+    if (!validLocationIds) {
+      setDraft({
+        locationId: value,
+        query: selectedName,
+      })
+      return
+    }
+
     setDraft({
-      locationId: value,
-      query: selectedName,
+      locationId: '',
+      query: resolvedQuery,
     })
+    onChange('')
   }
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -1190,7 +1279,9 @@ function LocationSearchField({
       return
     }
 
-    const match = shouldShowSuggestions ? activeSuggestion : findBestLocationMatch(query, locationOptions)
+    const match = shouldShowSuggestions
+      ? activeSuggestion
+      : findBestLocationMatch(query, selectableLocations)
     if (!match) {
       return
     }
@@ -1209,14 +1300,18 @@ function LocationSearchField({
           }
           aria-autocomplete="list"
           aria-controls={listId}
+          aria-describedby={validationDescriptionId}
           aria-expanded={shouldShowSuggestions}
           autoComplete="off"
+          aria-invalid={displayedValidity === 'invalid'}
+          className="location-search-input"
+          data-validation-state={displayedValidity}
           data-testid={fieldId}
           id={fieldId}
           role="combobox"
           type="text"
           value={query}
-          onBlur={resolveQuery}
+          onBlur={(event) => resolveQuery(event.currentTarget.value)}
           onChange={(event) => updateQuery(event.target.value)}
           onFocus={() => {
             setIsSuggestionListOpen(Boolean(normalizeLocationQuery(query)))

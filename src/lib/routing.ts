@@ -21,6 +21,12 @@ interface PreviousStep {
   mode: MovementMode
 }
 
+interface AdjacentStep {
+  nextId: string
+  link: Link
+  mode: MovementMode
+}
+
 export function getOpposingSide(side: Side): Side {
   return side === 'athens' ? 'sparta' : 'athens'
 }
@@ -53,7 +59,7 @@ export function getLocationBlockReason(
 function getDestinationBlockReason(
   location: Location,
   options: MovementOptions,
-  destinationId: string,
+  destinationId?: string,
 ): string | null {
   if (options.excludedLocationIds.includes(location.id)) {
     return `${location.name} is excluded.`
@@ -125,6 +131,177 @@ function collectUniqueReasons(reasons: string[]): string[] {
   return Array.from(new Set(reasons)).slice(0, 5)
 }
 
+function buildLegalAdjacency(
+  locations: Location[],
+  links: Link[],
+  locationById: Map<string, Location>,
+  options: MovementOptions,
+  destinationId?: string,
+  blockedReasons?: string[],
+): Map<string, AdjacentStep[]> {
+  const adjacency = new Map<string, AdjacentStep[]>()
+
+  locations.forEach((location) => adjacency.set(location.id, []))
+
+  links.forEach((link) => {
+    const from = locationById.get(link.from)
+    const to = locationById.get(link.to)
+
+    if (!from || !to) {
+      blockedReasons?.push(`${getLinkName(link)} references a missing location.`)
+      return
+    }
+
+    const fromBlock = options.excludedLocationIds.includes(from.id)
+      ? `${from.name} is excluded.`
+      : null
+    const toBlock = getDestinationBlockReason(to, options, destinationId)
+    const linkBlock = getLinkBlockReason(link, options)
+
+    if (fromBlock || toBlock || linkBlock) {
+      blockedReasons?.push(...[fromBlock, toBlock, linkBlock].filter(isString))
+      return
+    }
+
+    const mode = chooseMode(link, options)
+
+    if (!mode) {
+      return
+    }
+
+    adjacency.get(link.from)?.push({ nextId: link.to, link, mode })
+
+    if (link.bidirectional !== false) {
+      adjacency.get(link.to)?.push({ nextId: link.from, link, mode })
+    }
+  })
+
+  return adjacency
+}
+
+export function canFindRoute(
+  locations: Location[],
+  links: Link[],
+  startId: string,
+  destinationId: string,
+  options: MovementOptions,
+): boolean {
+  const locationById = new Map(locations.map((location) => [location.id, location]))
+  const start = locationById.get(startId)
+  const destination = locationById.get(destinationId)
+
+  if (
+    !start ||
+    !destination ||
+    start.id === destination.id ||
+    options.excludedLocationIds.includes(start.id) ||
+    options.excludedLocationIds.includes(destination.id)
+  ) {
+    return false
+  }
+
+  return collectReachableIds(
+    start.id,
+    buildLegalAdjacency(locations, links, locationById, options, destination.id),
+  ).has(destination.id)
+}
+
+export function getValidDestinationIds(
+  locations: Location[],
+  links: Link[],
+  startId: string,
+  options: MovementOptions,
+): Set<string> {
+  const locationById = new Map(locations.map((location) => [location.id, location]))
+  const start = locationById.get(startId)
+
+  if (!start || options.excludedLocationIds.includes(start.id)) {
+    return new Set()
+  }
+
+  // A controlled location may end a route but may not be crossed. First collect
+  // every traversable destination, then check the few endpoint-only exceptions.
+  const adjacency = buildLegalAdjacency(locations, links, locationById, options)
+  const reachableIds = collectReachableIds(start.id, adjacency)
+
+  locations.forEach((location) => {
+    if (
+      location.controlKey &&
+      options.controls[location.controlKey] !== options.activeSide &&
+      canFindRoute(locations, links, start.id, location.id, options)
+    ) {
+      reachableIds.add(location.id)
+    }
+  })
+
+  reachableIds.delete(start.id)
+  return reachableIds
+}
+
+export function getValidOriginIds(
+  locations: Location[],
+  links: Link[],
+  destinationId: string,
+  options: MovementOptions,
+): Set<string> {
+  const locationById = new Map(locations.map((location) => [location.id, location]))
+  const destination = locationById.get(destinationId)
+
+  if (!destination || options.excludedLocationIds.includes(destination.id)) {
+    return new Set()
+  }
+
+  const adjacency = buildLegalAdjacency(
+    locations,
+    links,
+    locationById,
+    options,
+    destination.id,
+  )
+  const reverseAdjacency = new Map<string, AdjacentStep[]>()
+
+  // Reversing the already-filtered graph finds every legal origin in one pass.
+  locations.forEach((location) => reverseAdjacency.set(location.id, []))
+  adjacency.forEach((steps, fromId) => {
+    steps.forEach((step) => {
+      reverseAdjacency.get(step.nextId)?.push({
+        nextId: fromId,
+        link: step.link,
+        mode: step.mode,
+      })
+    })
+  })
+
+  const validOriginIds = collectReachableIds(destination.id, reverseAdjacency)
+  validOriginIds.delete(destination.id)
+  return validOriginIds
+}
+
+function collectReachableIds(
+  startId: string,
+  adjacency: Map<string, AdjacentStep[]>,
+): Set<string> {
+  const pendingIds = [startId]
+  const reachableIds = new Set<string>()
+
+  while (pendingIds.length > 0) {
+    const currentId = pendingIds.shift()
+
+    if (!currentId || reachableIds.has(currentId)) {
+      continue
+    }
+
+    reachableIds.add(currentId)
+    adjacency.get(currentId)?.forEach(({ nextId }) => {
+      if (!reachableIds.has(nextId)) {
+        pendingIds.push(nextId)
+      }
+    })
+  }
+
+  return reachableIds
+}
+
 export function findRoute(
   locations: Location[],
   links: Link[],
@@ -185,42 +362,14 @@ export function findRoute(
     }
   }
 
-  const adjacency = new Map<string, Array<{ nextId: string; link: Link; mode: MovementMode }>>()
-
-  locations.forEach((location) => adjacency.set(location.id, []))
-
-  links.forEach((link) => {
-    const from = locationById.get(link.from)
-    const to = locationById.get(link.to)
-
-    if (!from || !to) {
-      blockedReasons.push(`${getLinkName(link)} references a missing location.`)
-      return
-    }
-
-    const fromBlock = options.excludedLocationIds.includes(from.id)
-      ? `${from.name} is excluded.`
-      : null
-    const toBlock = getDestinationBlockReason(to, options, destination.id)
-    const linkBlock = getLinkBlockReason(link, options)
-
-    if (fromBlock || toBlock || linkBlock) {
-      blockedReasons.push(...[fromBlock, toBlock, linkBlock].filter(isString))
-      return
-    }
-
-    const mode = chooseMode(link, options)
-
-    if (!mode) {
-      return
-    }
-
-    adjacency.get(link.from)?.push({ nextId: link.to, link, mode })
-
-    if (link.bidirectional !== false) {
-      adjacency.get(link.to)?.push({ nextId: link.from, link, mode })
-    }
-  })
+  const adjacency = buildLegalAdjacency(
+    locations,
+    links,
+    locationById,
+    options,
+    destination.id,
+    blockedReasons,
+  )
 
   const queue: QueueItem[] = [{ id: start.id, cost: 0 }]
   const costs = new Map<string, number>([[start.id, 0]])

@@ -2169,8 +2169,7 @@ export const links = [
     "from": "Athens",
     "to": "Decelea",
     "modes": [
-      "land",
-      "naval"
+      "land"
     ],
     "cost": 1,
     "bidirectional": false
@@ -2180,8 +2179,7 @@ export const links = [
     "from": "Athens",
     "to": "Piraeus",
     "modes": [
-      "land",
-      "naval"
+      "land"
     ],
     "cost": 1,
     "bidirectional": false
@@ -2191,8 +2189,7 @@ export const links = [
     "from": "Athens",
     "to": "Panactum",
     "modes": [
-      "land",
-      "naval"
+      "land"
     ],
     "cost": 1,
     "bidirectional": false
@@ -3304,8 +3301,7 @@ export const links = [
     "from": "Decelea",
     "to": "Oropus",
     "modes": [
-      "land",
-      "naval"
+      "land"
     ],
     "cost": 1,
     "bidirectional": false
@@ -3315,8 +3311,7 @@ export const links = [
     "from": "Decelea",
     "to": "Marathon",
     "modes": [
-      "land",
-      "naval"
+      "land"
     ],
     "cost": 1,
     "bidirectional": false

@@ -162,6 +162,59 @@ input[type='text'] {
   margin-top: 14px;
 }
 
+.route-endpoint-controls {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.route-endpoint-controls .location-search-field {
+  margin-top: 0;
+}
+
+.route-swap-action {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 48px;
+  min-height: 40px;
+  padding: 0;
+  border-color: #1f5d78;
+  background: linear-gradient(180deg, #ffffff 0%, #e9f3f5 100%);
+  box-shadow:
+    0 2px 0 #a7bbc3,
+    0 8px 18px rgba(31, 40, 51, 0.12);
+  color: #164b66;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+.route-swap-action:hover:not(:disabled) {
+  border-color: #164b66;
+  background: linear-gradient(180deg, #ffffff 0%, #dceef2 100%);
+  transform: translateY(-1px);
+}
+
+.route-swap-action:active:not(:disabled) {
+  box-shadow:
+    0 1px 0 #a7bbc3,
+    0 4px 10px rgba(31, 40, 51, 0.12);
+  transform: translateY(1px);
+}
+
+.route-swap-icon {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
 .location-search-field label {
   margin-top: 0;
 }

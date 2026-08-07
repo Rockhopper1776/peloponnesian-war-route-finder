@@ -493,6 +493,19 @@ function App() {
     }))
   }
 
+  const swapRouteEndpoints = () => {
+    if (!originId && !destinationId) {
+      return
+    }
+
+    setOriginId(destinationId)
+    setDestinationId(originId)
+    setOriginDraftValidity('neutral')
+    setDestinationDraftValidity('neutral')
+    setRouteFieldResetKey((current) => current + 1)
+    setRouteTooltip(null)
+  }
+
   const resetOptions = () => {
     setOptions(defaultOptions)
     setOriginId('')
@@ -732,30 +745,49 @@ function App() {
 
               <div className="control-section">
                 <h2>Route</h2>
-                <LocationSearchField
-                  fieldId="origin-select"
-                  inputValidity={routeInputValidity}
-                  key={`origin-${routeFieldResetKey}`}
-                  label="From"
-                  locations={locations}
-                  validationDescriptionId={routeValidityStatusId}
-                  validLocationIds={validOriginIds}
-                  value={originId}
-                  onChange={setOriginId}
-                  onDraftValidityChange={setOriginDraftValidity}
-                />
-                <LocationSearchField
-                  fieldId="destination-select"
-                  inputValidity={routeInputValidity}
-                  key={`destination-${routeFieldResetKey}`}
-                  label="To"
-                  locations={locations}
-                  validationDescriptionId={routeValidityStatusId}
-                  validLocationIds={validDestinationIds}
-                  value={destinationId}
-                  onChange={setDestinationId}
-                  onDraftValidityChange={setDestinationDraftValidity}
-                />
+                <div className="route-endpoint-controls">
+                  <LocationSearchField
+                    fieldId="origin-select"
+                    inputValidity={routeInputValidity}
+                    key={`origin-${routeFieldResetKey}`}
+                    label="From"
+                    locations={locations}
+                    validationDescriptionId={routeValidityStatusId}
+                    validLocationIds={validOriginIds}
+                    value={originId}
+                    onChange={setOriginId}
+                    onDraftValidityChange={setOriginDraftValidity}
+                  />
+                  <button
+                    aria-label="Swap From and To locations"
+                    className="secondary-action route-swap-action"
+                    disabled={!originId && !destinationId}
+                    title="Swap From and To locations"
+                    type="button"
+                    onClick={swapRouteEndpoints}
+                  >
+                    <svg
+                      aria-hidden="true"
+                      className="route-swap-icon"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M8 19V5m0 0L4 9m4-4 4 4" />
+                      <path d="M16 5v14m0 0 4-4m-4 4-4-4" />
+                    </svg>
+                  </button>
+                  <LocationSearchField
+                    fieldId="destination-select"
+                    inputValidity={routeInputValidity}
+                    key={`destination-${routeFieldResetKey}`}
+                    label="To"
+                    locations={locations}
+                    validationDescriptionId={routeValidityStatusId}
+                    validLocationIds={validDestinationIds}
+                    value={destinationId}
+                    onChange={setDestinationId}
+                    onDraftValidityChange={setDestinationDraftValidity}
+                  />
+                </div>
                 <p
                   aria-live="polite"
                   className="visually-hidden"
